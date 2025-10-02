@@ -1,25 +1,19 @@
 <template>
   <view class="client" @click="onItemClick">
     <view class="top">
-      <view class="left">
-        <view class="store u-line-1">{{item.name}}</view>
-      </view>
-      <view :class="colorList[item.status]" :style="{color: item.status == 0 ? vuex_theme.color: ''}">{{item.status | changeStatus}}<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon>
+      <view class="store u-line-1">{{ item.name }}</view>
+      <view class="status-text" v-bind:class="getStatusClass(item.status)">
+        {{ statusText }}
+        <u-icon name="arrow-right" v-bind:color="vuex_theme.color" :size="26"></u-icon>
       </view>
     </view>
     <view class="item">
-      <view class="content">
-        <view class="title">￥{{item.money}}</view>
-      </view>
-      <view class="right u-line-1">{{item.customer ? item.customer.name : ''}}</view>
+      <view class="title">￥{{ item.money }}</view>
+      <view class="right u-line-1">{{ customerName }}</view>
     </view>
     <view class="bottom">
-      <view class="client_time">提交时间：{{timeFormats(item.create_time)}}</view>
-      <view class="u-flex">
-        <view class="u-flex">
-          <view class="btn u-m-l-15 entity" :style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" @click.stop="follow(items.id)">跟进</view>
-        </view>
-      </view>
+      <view class="client_time">提交时间：{{ formattedTime }}</view>
+      <view class="btn u-m-l-15 entity" @click.stop="onFollowClick">跟进</view>
     </view>
   </view>
 </template>
@@ -30,102 +24,71 @@ export default {
   props: {
     item: {
       type: Object,
-      required: true
+      required: true,
+      default: function() { return {}; }
     },
     vuex_theme: {
       type: Object,
-      default: () => ({})
+      default: function() { return {}; }
     }
-  },
-  data() {
-    return {
-      colorList: ['underway', 'underway', 'fail', 'underway', 'underway', 'succeed', 'fail'],
-    };
   },
   computed: {
-    // 按钮文字
-    buttonText() {
-      const status = this.item.status;
-      if ([0, 1, 2].includes(status)) {
-        return '审核';
-      } else if (status === 3) {
-        return '安装';
+    statusText: function() {
+      // 使用计算属性确保中文状态文本正确显示
+      if (!this.item || typeof this.item.status === 'undefined') {
+        return '--';
       }
-      return '';
+      var statusMap = {
+        0: '待审核',
+        1: '审核中',
+        2: '已驳回',
+        3: '待安装',
+        4: '安装中',
+        5: '已安装',
+        6: '已撤机'
+      };
+      return statusMap[this.item.status] || '--';
     },
-    // 按钮是否可点击
-    isButtonActive() {
-      const status = this.item.status;
-      return status === 0 || status === 2 || status === 3;
+    customerName: function() {
+      // 安全获取客户名称
+      return this.item.customer && this.item.customer.name ? this.item.customer.name : '';
     },
-    // 按钮样式
-    buttonStyle() {
-      if (this.isButtonActive) {
-        return {
-          backgroundColor: this.vuex_theme.color,
-          color: this.vuex_theme.bgColor
-        };
-      }
-      return {};
-    },
-    // 是否显示按钮
-    showButton() {
-      const status = this.item.status;
-      // 安装中(4)、已安装(5)、已撤机(6)状态不显示按钮
-      return ![4, 5, 6].includes(status);
+    formattedTime: function() {
+      // 格式化时间
+      return this.item.create_time ? this.$u.timeFormat(this.item.create_time, 'yyyy/mm/dd hh:MM') : '--';
     }
   },
-  filters: {
-    changeStatus(val){
-      switch (val) {
-        case 0:
-          return '待审核'
-          break;
-        case 1:
-          return '审核中'
-          break;
-        case 2:
-          return '已驳回'
-          break;
-        case 3:
-          return '待安装'
-          break;
-        case 4:
-          return '安装中'
-          break;
-        case 5:
-          return '已安装'
-          break;
-        case 6:
-          return '已撤机'
-          break;
-        default:
-          return '--'
-          break;
-      }
-    },
-  },
   methods: {
-    // 格式化时间
-    timeFormats(val) {
-      if(val) {
-        return this.$u.timeFormat(val, 'yyyy/mm/dd hh:MM')
-      } else {
-        return '--'
+    // 查看详情 - 跳转到detail页面
+    onItemClick: function() {
+      if (this.item && this.item.id) {
+        this.$u.route('pages/business/detail', {
+          id: this.item.id
+        });
       }
     },
-    // 查看详情
-    onItemClick() {
-      const item = this.item
-      this.$u.route('pages/business/addBusiness/index',{
-        id: item.id,
-        type: 'edit',
-      });
+
+    // 跟进操作
+    onFollowClick: function() {
+      if (this.item && this.item.id) {
+        this.$u.route('pages/business/followUp',{
+          id: this.item.id
+        });
+      }
     },
-    // 跟进/操作
-    onFollowClick() {
-      if (this.isButtonActive) {
-        this.$emit('follow-click', this.item.id)
+
+    // 获取状态样式类
+    getStatusClass: function(status) {
+      // 安全检查
+      if (typeof status === 'undefined') {
+        return 'underway';
+      }
+      if (status === 5) {
+        return 'succeed';
+      } else if (status === 2 || status === 6) {
+        return 'fail';
+      } else {
+        return 'underway';
       }
     }
   }
@@ -141,69 +104,60 @@ export default {
   box-sizing: border-box;
   padding: 20rpx;
   font-size: 28rpx;
+
   .top {
     display: flex;
     justify-content: space-between;
-    .left {
+    align-items: center;
+
+    .store {
+      max-width: 400rpx;
+      font-weight: bold;
+    }
+
+    .status-text {
       display: flex;
       align-items: center;
-      .store {
-        max-width: 400rpx;
-        font-size: 28rpx;
-        font-weight: bold;
-      }
     }
-    .succeed {
-      color: $u-type-success
-    }
-    .underway {
-      color: $u-type-info
-    }
-    .fail {
-      color: $u-type-error
-    }
+
+    .succeed { color: $u-type-success; }
+    .underway { color: $u-type-info; }
+    .fail { color: $u-type-error; }
   }
+
   .item {
     display: flex;
-    margin: 20rpx 0 0;
-    .content {
-      flex: 1;
-      .title {
-        font-size: 28rpx;
-        line-height: 50rpx;
-      }
-    }
+    justify-content: space-between;
+    margin: 20rpx 0;
+
     .right {
       margin-left: 10rpx;
       text-align: right;
       max-width: 300rpx;
     }
   }
+
   .bottom {
     display: flex;
-    margin-top: 20rpx;
     justify-content: space-between;
     align-items: center;
+
     .client_time {
       color: #777;
       font-size: 26rpx;
     }
+
     .btn {
       line-height: 60rpx;
       width: 160rpx;
       border-radius: 5px;
       font-size: 26rpx;
       text-align: center;
-      color: $u-type-info-dark;
     }
+
     .entity {
       color: #fff;
       background-color: #FF6146;
-    }
-    .disabled {
-      background-color: #ccc !important;
-      color: #999 !important;
-      cursor: not-allowed;
     }
   }
 }
