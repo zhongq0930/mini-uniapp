@@ -11,35 +11,40 @@
 				<u-form-item :label-position="labelPosition" label="联系手机:" label-width="160" prop="mobile">
 					<u-input v-model="form.mobile" :border="true" type="number" placeholder="请输入联系手机" />
 				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="联系电话:" label-width="160" >
-					<u-input v-model="form.telephone" :border="true" type="tel"  placeholder="请输入联系电话" />
-				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="客户等级:" label-width="160" >
-					<u-input type="select" :border="true" :select-open="levelShow" v-model="levelName" placeholder="选择等级" @click="levelShow = true" />
-				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="客户行业:" label-width="160" >
+<!--				<u-form-item :label-position="labelPosition" label="联系电话:" label-width="160" >-->
+<!--					<u-input v-model="form.telephone" :border="true" type="tel"  placeholder="请输入联系电话" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item :label-position="labelPosition" label="客户等级:" label-width="160" >-->
+<!--					<u-input type="select" :border="true" :select-open="levelShow" v-model="levelName" placeholder="选择等级" @click="levelShow = true" />-->
+<!--				</u-form-item>-->
+				<u-form-item :label-position="labelPosition" label="客户行业:" required label-width="160" >
 					<u-input type="select" :border="true" :select-open="industryShow" v-model="industryName" placeholder="选择行业" @click="industryShow = true" />
 				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="客户来源:" label-width="160" >
-					<u-input type="select" :border="true" :select-open="sourceShow" v-model="sourceName" placeholder="选择来源" @click="sourceShow = true" />
-				</u-form-item>
+<!--				<u-form-item :label-position="labelPosition" label="客户来源:" label-width="160" >-->
+<!--					<u-input type="select" :border="true" :select-open="sourceShow" v-model="sourceName" placeholder="选择来源" @click="sourceShow = true" />-->
+<!--				</u-form-item>-->
 				<u-form-item :label-position="labelPosition" label="客户标签:" label-width="160" >
 					<u-input type="select" :border="true" :select-open="tagsShow" v-model="form.tags" placeholder="添加标签" @click="tagsShow = true" />
 				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="地址:" label-width="160" >
+				<u-form-item :label-position="labelPosition" label="地址:" required label-width="160" >
 					<u-input type="select" :border="true" :select-open="addressShow" v-model="addressName" placeholder="请选择地址" @click="addressShow = true" />
 				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="详细地址:"  label-width="160" >
+				<u-form-item :label-position="labelPosition" label="详细地址:" required label-width="160" >
 					<u-input v-model="form.detail_address" type="textarea"  :border="true" />
 				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="下次跟进 :"  label-width="160" v-if="type == 'add'">
-					<u-input type="select" :border="true" :select-open="createTimeShow" v-model="form.next_time" placeholder="选择跟进时间" @click="createTimeShow = true" />
-				</u-form-item>
+<!--				<u-form-item :label-position="labelPosition" label="下次跟进 :"  label-width="160" v-if="type == 'add'">-->
+<!--					<u-input type="select" :border="true" :select-open="createTimeShow" v-model="form.next_time" placeholder="选择跟进时间" @click="createTimeShow = true" />-->
+<!--				</u-form-item>-->
 				<u-form-item :label-position="labelPosition" label="备注 :"  label-width="160" >
 					<u-input @blur="textareaBlur" :value="form.remark"  type="textarea"  :border="true" />
 				</u-form-item>
 				<!-- 自定义字段组件 -->
 				<fa-fields :fields="fields" :form="form" v-model="form" :rules="rules" :labelPosition="labelPosition" :border="border"></fa-fields>
+
+        <view class="u-flex cif-title u-border-bottom">
+          <view class="u-flex-1 text">客户定位</view>
+        </view>
+        <map id="map" class="map" style="width: 100%; height: 600rpx;" scale="16" :show-location="false" :enable-scroll="false" :latitude="form.lat" :longitude="form.lng" :markers="covers"></map>
 			</u-form>
 			<!-- 底部浮动按钮 -->
 			<view class="bottom-btn u-border-top" >
@@ -134,9 +139,27 @@
 				levelList: [],
 				industryList: [],
 				sourceList: [],
-				rules: {}
+				rules: {},
+        covers: [{
+          id:0,
+          latitude: '',
+          longitude: '',
+          width: 35,
+          height: 35,
+          iconPath: '../../../static/icon.png'
+        }],
 			};
 		},
+    onShow(){
+      //#ifdef MP-WEIXIN
+      // 直接获取地址位置
+      this.handerChooseLocation()
+      //#endif
+
+      //#ifdef H5
+      this.getLocation()
+      //#endif
+    },
 		onLoad(e) {
 			// 获取城市区数据
 			this.getAllarea();
@@ -161,6 +184,57 @@
 			// this.$refs.uForm.setRules(this.rules)
 		},
 		methods: {
+      getLocation(){
+        console.log('获取经纬度')
+        uni.showLoading({
+          title: '加载中'
+        });
+        let _this = this
+        uni.getLocation({
+          type: 'gcj02',//wgs84 返回 gps 坐标，gcj02 返回可用于 uni.openLocation 的坐标
+          isHighAccuracy: true,// 开启高精度定位
+          success: function (res) {
+            console.log(res)
+            _this.form.lat = res.latitude
+            _this.form.lng = res.longitude
+            _this.covers[0].latitude = res.latitude
+            _this.covers[0].longitude = res.longitude
+            console.log('当前位置的经度：' + res.longitude);
+            console.log('当前位置的纬度：' + res.latitude);
+            _this.$u.api.getGeocoder({
+              lat: _this.form.lat, //'39.984154'
+              lng: _this.form.lng,//'116.307490'
+            }).then(res => {
+              uni.hideLoading()
+              uni.showToast({
+                title: '定位成功',
+                icon: 'none',
+                duration: 3000
+              });
+              if(res.code == 1 ) {
+                _this.form.position = res.data.address
+              }
+            })
+          },
+          fail: function (res) {
+            uni.hideLoading()
+            console.log('失败：',res)
+            uni.showToast({
+              title: res.errMsg,
+              icon: 'none',
+              duration: 3000
+            });
+          },
+          complete: function (res) {
+            console.log(res)
+          }
+        });
+      },
+      // 授权地址信息
+      handerChooseLocation() {
+        this.getLocation()
+      },
+
 			// 优化微信小程序input、textarea快速删除时光标会跳到最后 处理：改用 textarea 失去焦点触发修改
 			textareaBlur(val) {
 				this.form.remark = val
@@ -276,6 +350,16 @@
 					if(res.code == 1){
 						this.detail = res.data.info;
 						this.fields = res.data.fields;
+
+            const covers = [{
+              id:0,
+              latitude: this.customer_id ? this.customerData.lat : '',
+              longitude: this.customer_id ? this.customerData.lng : '',
+              width: 35,
+              height: 35,
+              iconPath: '../../../static/icon.png'
+            }]
+
 						//渲染自定义字段,默认字段
 						let custom_form = {
 							name: this.customer_id ? this.customerData.name : '',
@@ -290,7 +374,9 @@
 							area: this.customer_id ? this.customerData.area : '',
 							detail_address: this.customer_id ? this.customerData.detail_address : '',
 							next_time: this.customer_id ? this.customerData.next_time : '',
-							remark: this.customer_id ? this.customerData.remark : '',
+              lng: this.customer_id ? this.customerData.lng : '',
+              lat: this.customer_id ? this.customerData.lat : '',
+
 						};
 						let rules = {
 							name: [
@@ -474,7 +560,58 @@
 			},
 			// 修确认提交
 			submit() {
-				console.log(this.form)
+        const form = this.form
+
+        if (form.name === '') {
+          uni.showToast({
+            title: '请输入客户名称',
+            icon: 'none',
+            duration: 2000
+          })
+
+          return
+        }
+
+        if(form.industry === '') {
+          uni.showToast({
+            title: '请选择客户行业',
+            icon: 'none',
+            duration: 2000
+          })
+
+          return
+        }
+
+        if (form.province === '' || form.city === '' || form.district === '') {
+          uni.showToast({
+            title: '请选择地址',
+            icon: 'none',
+            duration: 2000
+          })
+
+          return
+        }
+
+        if (form.detail_address === '') {
+          uni.showToast({
+            title: '请输入详细地址',
+            icon: 'none',
+            duration: 2000
+          })
+
+          return
+        }
+
+        if (form.follow_status === '') {
+          uni.showToast({
+            title: '请选择跟进状态',
+            icon: 'none',
+            duration: 2000
+          })
+
+          return
+        }
+
 				this.$refs.uForm.validate(valid => {
 					if (valid) {
 						// 提交
@@ -527,17 +664,20 @@
 						}
 					})
 				}
-			}
+			},
 		},
 	}
 </script>
 
 <style lang="scss">
+.u-field {
+  padding: 0 !important;
+}
 .set-box {
 	padding: 0rpx 22rpx 250rpx;
 	.cif-title {
-		font-size: 30rpx;
-		font-weight: 700;
+		//font-size: 30rpx;
+		//font-weight: 700;
 		padding: 22rpx 0;
 	}
   .option {

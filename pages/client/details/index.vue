@@ -2,13 +2,13 @@
 	<view>
 		<view class="set-box">
 			<u-form :model="form" ref="uForm" >
-				<u-form-item label="基本信息:" label-width="160" prop="number" label-position="top">
-					<view class="u-flex">
-						<u-tag class="u-m-r-15" bg-color="#605ca8" :text=" '总消费：' + purchaseTotalFormat " mode="dark" />
-						<u-tag class="u-m-r-15" bg-color="#0073b7" :text=" '下单：' + form.purchase_times + '次' " mode="dark" />
-						<u-tag class="u-m-r-15" bg-color="#18bc9c" :text=" (form.purchase_times == 0 ? '无' : $u.timeFrom(form.deal_time, false)) + '下单'" mode="dark" />
-					</view>
-				</u-form-item>
+<!--				<u-form-item label="基本信息:" label-width="160" prop="number" label-position="top">-->
+<!--					<view class="u-flex">-->
+<!--						<u-tag class="u-m-r-15" bg-color="#605ca8" :text=" '总消费：' + purchaseTotalFormat " mode="dark" />-->
+<!--						<u-tag class="u-m-r-15" bg-color="#0073b7" :text=" '下单：' + form.purchase_times + '次' " mode="dark" />-->
+<!--						<u-tag class="u-m-r-15" bg-color="#18bc9c" :text=" (form.purchase_times == 0 ? '无' : $u.timeFrom(form.deal_time, false)) + '下单'" mode="dark" />-->
+<!--					</view>-->
+<!--				</u-form-item>-->
 				<u-form-item label="客户名称:" label-width="160" prop="number">
 					<u-input disabled v-model="form.name" />
 				</u-form-item>

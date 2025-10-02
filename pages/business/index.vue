@@ -38,9 +38,9 @@
 								<view class="right u-line-1" >{{items.customer ? items.customer.name : ''}}</view>
 							</view>
 							<view class="bottom">
-								<view class="client_time">预计成交：{{timeFormats(items.deal_time)}}</view>
+								<view class="client_time">提交成交：{{timeFormats(items.create_time)}}</view>
 								<view class="u-flex">
-									<view class="btn u-m-l-15 entity" :style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" @click.stop="follow(items.id)">跟进</view>
+									<view class="btn u-m-l-15 entity" :style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" @click.stop="follow(items.id)">审核</view>
 								</view>
 							</view>
 						</view>
@@ -272,15 +272,22 @@
 			},
 			// 查看详情
 			onItem(val) {
-				this.$u.route('pages/business/detail',{
-					id: val.id
-				});
+        this.$u.route('pages/business/addBusiness/index',{
+          id: val.id,
+          type: 'edit',
+        });
+				// this.$u.route('pages/business/detail',{
+				// 	id: val.id
+				// });
 			},
 			// 跟进
 			follow(id) {
-				this.$u.route('pages/business/followUp',{
-					id: id
-				});
+        this.$u.route('pages/contract/index',{
+          id: id
+        });
+				// this.$u.route('pages/business/followUp',{
+				// 	id: id
+				// });
 			},
 			// 添加商机
 			onAdd(){

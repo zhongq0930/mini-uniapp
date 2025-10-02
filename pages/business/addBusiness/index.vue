@@ -1,6 +1,9 @@
 <template>
 	<view style="overflow:hidden">
 		<view class="set-box" v-if="showForm">
+      <u-cell-group>
+        <u-cell-item title="商机名称" :border-bottom="false" :arrow="false" is-link="false">{{ form.name }}</u-cell-item>
+      </u-cell-group>
 			<u-form :model="form" ref="uForm" :error-type="errorType">
 				<u-form-item required label="客户:" label-width="160" >
 					<u-input type="select" :border="border" :select-open="selectShow" v-model="customerName" placeholder="选择客户" @click="selectShow = true" />
@@ -8,15 +11,15 @@
 				<u-form-item required label="商机名称:" label-width="160" prop="name">
 					<u-input v-model="form.name" :border="border" />
 				</u-form-item>
-				<u-form-item label="预算金额:" label-width="160" >
-					<u-input type="digit" v-model="form.money" :border="border" />
-				</u-form-item>
-				<u-form-item label="预计成交:" label-width="160" >
-					<u-input type="select" :border="border" :select-open="dealTimeShow" v-model="form.deal_time" placeholder="选择成交时间" @click="dealTimeShow = true" />
-				</u-form-item>
-				<u-form-item label="下次跟进 :"  label-width="160" >
-					<u-input type="select" :border="border" :select-open="nextTimeShow" v-model="form.next_time" placeholder="选择跟进时间" @click="nextTimeShow = true" />
-				</u-form-item>
+<!--				<u-form-item label="预算金额:" label-width="160" >-->
+<!--					<u-input type="digit" v-model="form.money" :border="border" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item label="预计成交:" label-width="160" >-->
+<!--					<u-input type="select" :border="border" :select-open="dealTimeShow" v-model="form.deal_time" placeholder="选择成交时间" @click="dealTimeShow = true" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item label="下次跟进 :"  label-width="160" >-->
+<!--					<u-input type="select" :border="border" :select-open="nextTimeShow" v-model="form.next_time" placeholder="选择跟进时间" @click="nextTimeShow = true" />-->
+<!--				</u-form-item>-->
 				<u-form-item label="备注:"  label-width="160" prop="sort">
 					<u-input type="textarea"  @blur="textareaBlur" :value="form.remark"  :border="border" />
 				</u-form-item>
@@ -35,20 +38,21 @@
 				<block v-if="selectList.length > 0">
 					<view class="item" v-for="(item,index) in selectList" :key="index">
 						<view class="number u-flex">
-							<view class="u-flex-1">序号: {{index+1}}</view>
-							<u-number-box :min="1" v-model="item.nums" :long-press="false" @change="valChange"></u-number-box>
+<!--							<view class="u-flex-1">序号: {{index+1}}</view>-->
+              <view class="u-flex-1 name">{{item.name ? item.name : (item.info ? item.info.name : '' )}}</view>
+							<u-number-box :min="1" :max="3" v-model="item.nums" :long-press="false" @change="valChange"></u-number-box>
 						</view>
-						<view class="content u-flex">
-							<view class="u-flex-1 name">{{item.name ? item.name : (item.info ? item.info.name : '' )}}</view>
-							<view class="price u-flex">
-								<view class="u-p-r-15" style="font-weight: 600;">￥</view>
-								<u-input class="u-flex-1" :clearable="false" placeholder="请输入价格" v-model="item.price" @input="inputChang" :border="border" />
-							</view>
-						</view>
-						<view class="brief u-flex">
-							<view class="">备注：</view>
-							<u-input class="u-flex-1" v-model="item.remarks" :border="border" />
-						</view>
+<!--						<view class="content u-flex">-->
+<!--							<view class="u-flex-1 name">{{item.name ? item.name : (item.info ? item.info.name : '' )}}</view>-->
+<!--							<view class="price u-flex">-->
+<!--								<view class="u-p-r-15" style="font-weight: 600;">￥</view>-->
+<!--								<u-input class="u-flex-1" :clearable="false" placeholder="请输入价格" v-model="item.price" @input="inputChang" :border="border" />-->
+<!--							</view>-->
+<!--						</view>-->
+<!--						<view class="brief u-flex">-->
+<!--							<view class="">备注：</view>-->
+<!--							<u-input class="u-flex-1" v-model="item.remarks" :border="border" />-->
+<!--						</view>-->
 						<!-- 删除按钮 -->
 						<view class="close" @click="remove(index)">
 							<u-icon name="close"  color="#909399" size="30"></u-icon>
@@ -58,10 +62,10 @@
 				</block>
 				<u-empty text="暂未选择产品" v-else  margin-top="100" mode="list"></u-empty>
 			</view>
-			<view class="u-flex u-m-b-15 u-m-t-15">
-				<view class="u-m-r-15" style="width:150rpx">优惠率%：</view>
-				<u-input class="u-flex-1" v-model="form.discount_rate" placeholder="请填写0到100的数" type='number' @input="inputChang" :border="border" />
-			</view>
+<!--			<view class="u-flex u-m-b-15 u-m-t-15">-->
+<!--				<view class="u-m-r-15" style="width:150rpx">优惠率%：</view>-->
+<!--				<u-input class="u-flex-1" v-model="form.discount_rate" placeholder="请填写0到100的数" type='number' @input="inputChang" :border="border" />-->
+<!--			</view>-->
 			<view class="u-flex u-m-b-15 u-m-t-15">
 				<view class="u-m-r-15" style="width: 150rpx">总额：</view>
 				<u-input class="u-flex-1" type="digit" v-model="form.total_price" :border="border" />
@@ -198,16 +202,12 @@
 		},
 		onShow() {
 			if(!this.$u.test.isEmpty(this.vuex_selectProduct)) {
-				// 已选产品数据处理
-				this.vuex_selectProduct.forEach((item,index)=>{
-					let filter = this.selectList.find(i => {
-						return item.id == i.id
-					})
-					//  没有的，添加到 list 列表
-					if(filter == undefined) {
-						this.selectList.push(item)
-					}
-				})
+        // 清空现有列表，只保留第一个选中的产品
+        this.selectList = [this.vuex_selectProduct[0]]
+        // 确保数量为1
+        this.selectList[0].nums = 1
+        // 清空vuex中的已选产品数据，防止重复添加
+        this.$store.commit('update_selectProduct', [])
 				// 计算价格
 				this.count_price()
 			}
@@ -231,7 +231,7 @@
 						//渲染自定义字段,默认字段
 						let custom_form = {
 							customer_id : this.business_id ? this.businessData.customer_id : '',
-							name :  this.business_id ? this.businessData.name : '',
+							name :  this.business_id ? this.businessData.name : this.$u.timeFormat('','yyyymmddhhMMss'),
 							money : this.business_id ? this.businessData.money : '',
 							deal_time : this.business_id ? this.timeFormats( this.businessData.deal_time) : '',
 							next_time : this.business_id ? this.timeFormats( this.businessData.next_time) : '',
@@ -530,6 +530,7 @@
 				}
 				// 最后赋值到data中渲染到页面
 				this.form.total_price = total.toFixed(2)
+        this.form.money = this.form.total_price
 				
 			},
 			// 修确认提交
@@ -607,6 +608,11 @@
 .set-box {
   padding: 0rpx 22rpx;
   margin-bottom: 80rpx;
+
+  .u-cell {
+    padding: 26rpx 0 !important;
+  }
+
   .cif-title {
 		padding: 22rpx 0;
 		.text {

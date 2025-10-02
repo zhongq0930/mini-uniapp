@@ -16,22 +16,22 @@
 			<view class="tap" v-if="customer.tags !='' ">
 				<u-tag :text="item"  size="min"  v-for="(item,i) in customer.tags" :key="i" />
 			</view>
-			<view class="relation u-flex">
-				<view class="left">手机：<text class="dial" @click="call(customer.mobile)">{{customer.mobile}}</text></view>
-				<view class="right u-flex">
-					<u-icon name="yunhu" custom-prefix="custom-icon" size="40"></u-icon>
-					<text class="dial" @click="cloudcall('')">云呼叫</text>
-				</view>
-			</view>
+<!--			<view class="relation u-flex">-->
+<!--				<view class="left">手机：<text class="dial" @click="call(customer.mobile)">{{customer.mobile}}</text></view>-->
+<!--				<view class="right u-flex">-->
+<!--					<u-icon name="yunhu" custom-prefix="custom-icon" size="40"></u-icon>-->
+<!--					<text class="dial" @click="cloudcall('')">云呼叫</text>-->
+<!--				</view>-->
+<!--			</view>-->
 			<view class="bottom u-flex">
 				<view class="client_time">最后跟进：{{timeFormats(customer.follow_time)}}</view>
 				<view class="right">{{customer.owner_user ? customer.owner_user.nickname : ''}}</view>
 			</view>
-			<view class="u-flex u-m-t-15" >
-				<u-tag class="u-m-r-15" bg-color="#605ca8" :text=" '总消费：' + purchaseTotalFormat " mode="dark" />
-				<u-tag class="u-m-r-15" bg-color="#0073b7" :text=" '下单：' + customer.purchase_times + '次' " mode="dark" />
-				<u-tag class="u-m-r-15" bg-color="#18bc9c" :text=" (customer.purchase_times == 0 ? '无' : $u.timeFrom(customer.deal_time, false)) + '下单'" mode="dark" />
-			</view>
+<!--			<view class="u-flex u-m-t-15" >-->
+<!--				<u-tag class="u-m-r-15" bg-color="#605ca8" :text=" '总消费：' + purchaseTotalFormat " mode="dark" />-->
+<!--				<u-tag class="u-m-r-15" bg-color="#0073b7" :text=" '下单：' + customer.purchase_times + '次' " mode="dark" />-->
+<!--				<u-tag class="u-m-r-15" bg-color="#18bc9c" :text=" (customer.purchase_times == 0 ? '无' : $u.timeFrom(customer.deal_time, false)) + '下单'" mode="dark" />-->
+<!--			</view>-->
 			<view class="more u-flex" @click="onLookMore">查看更多<u-icon name="arrow-down" size="35" ></u-icon></view>
 		</view>
 		<!-- 工具项 -->
@@ -124,10 +124,10 @@
 										<image :src="items.fitting.product.image " mode="aspectFill" />
 									</view> -->
 									<view class="content">
-										<view class="title u-line-2" style="color: #FF0000;">
-											<text class="u-p-r-45">金额：￥{{item.money}}</text>
-											<text>回款：￥{{item.return_money}}</text>
-										</view>
+<!--										<view class="title u-line-2" style="color: #FF0000;">-->
+<!--											<text class="u-p-r-45">金额：￥{{item.money}}</text>-->
+<!--											<text>回款：￥{{item.return_money}}</text>-->
+<!--										</view>-->
 										<view class="u-flex">
 											<view class="type u-flex-1 u-m-r-20">备注: {{item.remark ? item.remark : '--'}}</view>
 											<view class="u-flex" v-if="renewShow(item)" @click.stop="onGetRenewPayurl(item.id)">
@@ -248,11 +248,21 @@
 						icon: 'edit-pen',
 						show: true,
 					},
-					{
-						text: '放入公海',
-						icon: 'trash',
-						show: true,
-					},
+					// {
+					// 	text: '放入公海',
+					// 	icon: 'trash',
+					// 	show: true,
+					// },
+					// {
+					// 	text: '转移客户',
+					// 	icon: 'share',
+					// 	show: true,
+					// },
+					// {
+					// 	text: '删除客户',
+					// 	icon: 'trash',
+					// 	show: true,
+					// },
 					{
 						text: '转移客户',
 						icon: 'share',
@@ -1063,7 +1073,7 @@
 			onSign(e) {
 				this.$u.route('pages/more/sign',{
 					customer_id: this.customer_id,
-				}); 
+				});
 			},
 			// 预览图片
 			lookImges(url) {

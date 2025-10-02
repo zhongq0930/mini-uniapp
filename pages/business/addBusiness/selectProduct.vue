@@ -23,25 +23,25 @@
 								<view class="top">
 									<view class="left">
 										<view class="store">
-											<u-checkbox 
-												@change="checkboxChange" 
-												v-model="item.checked" 
+											<u-checkbox
+												@change="checkboxChange"
+												v-model="item.checked"
 												:name="item.id"
 											>{{item.name}}</u-checkbox>
 											</view>
 									</view>
 									<!-- <view class="right">未成交<u-icon name="arrow-right" color="#FF7159" :size="26"></u-icon></view> -->
 								</view>
-								<view class="item">
-									<view class="content u-flex-1">
-										<view class="title u-line-2">规格：{{item.specification}}</view> 
-										<view class="type">编号：{{item.sku}}</view>
-									</view>
-									<view class="right u-flex-1">
-										<view class="title">库存：{{item.inventory}}</view>
-										<view class="decimal">价格：{{item.price}}</view>
-									</view>
-								</view>
+<!--								<view class="item">-->
+<!--									<view class="content u-flex-1">-->
+<!--										<view class="title u-line-2">规格：{{item.specification}}</view> -->
+<!--										<view class="type">编号：{{item.sku}}</view>-->
+<!--									</view>-->
+<!--									<view class="right u-flex-1">-->
+<!--										<view class="title">库存：{{item.inventory}}</view>-->
+<!--										<view class="decimal">价格：{{item.price}}</view>-->
+<!--									</view>-->
+<!--								</view>-->
 								<view class="bottom">
 									<view class="client_time">添加时间: {{item.create_time}}</view>
 									<view class="u-flex">
@@ -56,7 +56,7 @@
 				</view>
 			</scroll-view>
 			<view class="bottom_btn u-border-top">
-				<u-button size="medium" @click="selected = true">查看已选</u-button> 
+				<u-button size="medium" @click="selected = true">查看已选</u-button>
 				<u-button class="u-m-l-15" type="primary"  @click="chosen" size="medium" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true">选好了</u-button>
 			</view>
 		</view>
@@ -66,7 +66,7 @@
 				<view class=""  style="width: 45px;">
 					<!-- <u-icon name="close"  color="#909399" size="30"></u-icon> -->
 				</view>
-				<text class="">已选产品</text> 
+				<text class="">已选产品</text>
 				<view class="" @click="selected = false" style="width: 45px;">
 					<u-icon name="close"  color="#909399" size="30"></u-icon>
 				</view>
@@ -128,7 +128,7 @@
 				if (val) {
 					return getImgUrl(val)
 				} else {
-					return '' 
+					return ''
 				}
 			},
 		},
@@ -139,7 +139,7 @@
 					that.pH = res.windowHeight //windoHeight为窗口高度，主要使用的是这个
 					let scrollH = uni.createSelectorQuery().select(".sv"); //想要获取高度的元素名（class/id）
 					scrollH.boundingClientRect(data=>{
-						let pH = that.pH; 
+						let pH = that.pH;
 						that.scrollHeight = pH - data.top  //计算高度：元素高度=窗口高度-元素距离顶部的距离（data.top）
 					}).exec()
 				}
@@ -165,76 +165,60 @@
 			this.getProductList();
 		},
 		computed: {
-			
+
 		},
 		methods: {
-			// 选中某个复选框时，由checkbox时触发
-			checkboxChange(e) {
-				this.checked = false 
-				let i = ''
-				this.list.forEach((item,index) => {
-					if(e.name == item.id) {
-						item.checked = item.checked ? !item.checked : true
-						i = index
-					}
-				})
-				// 添加已选
-				if(this.list[i].checked == true) {
-					// 添加已选中
-					this.selectList.push(this.list[i])
-				} else {
-					// 删除取消选中
-					this.selectList.forEach((item,i) => {
-						if(item.id == e.name) {
-							this.selectList.splice(i, 1)
-						}
-					})
-				}
-			},
-			// 选中任一checkbox时，由checkbox-group触发
-			checkboxGroupChange(e) {
-				// console.log(e);
-			},
-			// 选中一个
-			onSelect(val,i){
-				this.checked = false 
-				this.list.forEach((item,index) => {
-					if(val.id == item.id) {
-						item.checked = item.checked ? !item.checked : true
-					}
-				})
-				// 添加已选
-				if(this.list[i].checked == true) {
-					// 添加已选中
-					this.selectList.push(this.list[i])
-				} else {
-					// 删除取消选中
-					this.selectList.forEach((item,i) => {
-						if(item.id == val.id) {
-							this.selectList.splice(i, 1)
-						}
-					})
-				}
-			},
-			// 全选
-			checkedAll(e) {
-				this.list.map(val => {
-					val.checked = e.value;
-				})
-				if(e.value) {
-					this.list.forEach((item,index)=>{
-						let filter = this.selectList.find(i => {
-							return item.id == i.id
-						})
-						//  没有的，添加到 list 列表
-						if(filter == undefined) {
-							this.selectList.push(item)
-						}
-					})
-				} else {
-					this.selectList = []
-				}
-			},
+      // 选中某个复选框时，由checkbox时触发
+      // 选中某个复选框时，由checkbox时触发
+      checkboxChange(e) {
+        this.checked = false
+
+        // 查找当前点击的商品
+        let currentItem = this.list.find(item => e.name == item.id)
+
+        if (currentItem) {
+          // 检查当前商品是否已选中
+          if (currentItem.checked) {
+            // 如果已选中，则取消选择
+            currentItem.checked = false
+            this.selectList = []
+          } else {
+            // 如果未选中，则先清除所有选中状态，然后选中当前项
+            this.list.forEach((item) => {
+              item.checked = false
+            })
+            currentItem.checked = true
+            this.selectList = [currentItem]
+          }
+        }
+      },
+
+// 选中一个
+      onSelect(val,i){
+        this.checked = false
+
+        // 检查当前商品是否已选中
+        if (val.checked) {
+          // 如果已选中，则取消选择
+          val.checked = false
+          this.selectList = []
+        } else {
+          // 如果未选中，则先清除所有选中状态，然后选中当前项
+          this.list.forEach((item) => {
+            item.checked = false
+          })
+          val.checked = true
+          this.selectList = [val]
+        }
+      },
+
+// 全选
+      checkedAll(e) {
+        // 单选模式下禁用全选功能
+        this.checked = false
+        // 可以添加提示信息
+        this.$u.toast('当前为单选模式，不能全选')
+      },
 			//移除已选产品
 			remove(val,index) {
 				this.list.forEach((i,index) => {
@@ -288,11 +272,11 @@
 						// 最后一页
 						if(res.data.rows.length == 0) {
 							this.lastPage = true
-						} 
+						}
 						// 第二页开始
 						if(isNextPage) {
 							this.list = this.list.concat(res.data.rows)
-							return 
+							return
 						}
 						this.list = res.data.rows
 						// console.log(this.list)
@@ -434,7 +418,7 @@
 		}
 		.entity {
 			color: #fff;
-			background-color: #FF6146; 
+			background-color: #FF6146;
 		}
 	}
 }

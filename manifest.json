@@ -77,7 +77,8 @@
         },
         "optimization" : {
             "subPackages" : true
-        }
+        },
+		"requiredPrivateInfos": ["getLocation"]
     },
     "mp-alipay" : {
         "usingComponents" : true
