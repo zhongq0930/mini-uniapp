@@ -2,17 +2,17 @@
   <view class="client" @click="onItemClick">
     <view class="top">
       <view class="store u-line-1">{{ item.name }}</view>
-      <view class="status-text" v-bind:class="getStatusClass(item.status)">
-        {{ statusText }}
-        <u-icon name="arrow-right" v-bind:color="vuex_theme.color" :size="26"></u-icon>
+      <view class="status-text" :class="[5, 6].includes(item.status) ? 'succeed' : 'fail'">
+        {{ getStatusText() }}
+        <u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon>
       </view>
     </view>
     <view class="item">
       <view class="title">￥{{ item.money }}</view>
-      <view class="right u-line-1">{{ customerName }}</view>
+      <view class="right u-line-1">{{ item.customer && item.customer.name ? item.customer.name : '' }}</view>
     </view>
     <view class="bottom">
-      <view class="client_time">提交时间：{{ formattedTime }}</view>
+      <view class="client_time">提交时间：{{ timeFormats(item.create_time) }}</view>
       <view class="btn u-m-l-15 entity" @click.stop="onFollowClick">跟进</view>
     </view>
   </view>
@@ -32,9 +32,30 @@ export default {
       default: function() { return {}; }
     }
   },
-  computed: {
-    statusText: function() {
-      // 使用计算属性确保中文状态文本正确显示
+  methods: {
+    // 格式化时间
+    timeFormats: function(val) {
+      return val ? this.$u.timeFormat(val, 'yyyy/mm/dd hh:MM') : '--';
+    },
+
+    // 查看详情 - 跳转到detail页面
+    onItemClick: function() {
+      if (this.item && this.item.id) {
+        this.$u.route('pages/business/detail', {
+          id: this.item.id
+        });
+      }
+    },
+
+    // 跟进操作
+    onFollowClick: function() {
+      if (this.item && this.item.id) {
+        this.$emit('follow-click', this.item.id);
+      }
+    },
+
+    // 获取状态文本
+    getStatusText: function() {
       if (!this.item || typeof this.item.status === 'undefined') {
         return '--';
       }
@@ -48,48 +69,6 @@ export default {
         6: '已撤机'
       };
       return statusMap[this.item.status] || '--';
-    },
-    customerName: function() {
-      // 安全获取客户名称
-      return this.item.customer && this.item.customer.name ? this.item.customer.name : '';
-    },
-    formattedTime: function() {
-      // 格式化时间
-      return this.item.create_time ? this.$u.timeFormat(this.item.create_time, 'yyyy/mm/dd hh:MM') : '--';
-    }
-  },
-  methods: {
-    // 查看详情 - 跳转到detail页面
-    onItemClick: function() {
-      if (this.item && this.item.id) {
-        this.$u.route('pages/business/detail', {
-          id: this.item.id
-        });
-      }
-    },
-
-    // 跟进操作
-    onFollowClick: function() {
-      if (this.item && this.item.id) {
-        this.$u.route('pages/business/followUp',{
-          id: this.item.id
-        });
-      }
-    },
-
-    // 获取状态样式类
-    getStatusClass: function(status) {
-      // 安全检查
-      if (typeof status === 'undefined') {
-        return 'underway';
-      }
-      if (status === 5) {
-        return 'succeed';
-      } else if (status === 2 || status === 6) {
-        return 'fail';
-      } else {
-        return 'underway';
-      }
     }
   }
 }
@@ -121,7 +100,6 @@ export default {
     }
 
     .succeed { color: $u-type-success; }
-    .underway { color: $u-type-info; }
     .fail { color: $u-type-error; }
   }
 
