@@ -9,7 +9,7 @@
 				<view class="left u-flex-1">
 					<view class="store">{{businessData.name}}</view>
 				</view>
-				<view :class='colorList[businessData.is_end]' :style="{color: businessData.is_end == 0 ? vuex_theme.color: ''}">{{businessData.is_end | changeStatus}}<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon>
+				<view :class='colorList[businessData.status]' :style="{color: businessData.status == 0 ? vuex_theme.color: ''}">{{businessData.status | changeStatus}}<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon>
 				</view>
 			</view>
 			<view class="relation">
@@ -210,21 +210,30 @@
 			},
 			changeStatus(val){
 				switch (val) {
-					case 0:
-						return '洽淡中'
-						break;
-					case 1:
-						return '成交'
-						break;
-					case 2:
-						return '失败'
-						break;
-					case 3:
-						return '无效'
-						break;
-					default:
-						return '--'
-						break;
+          case 0:
+            return '待审核'
+            break;
+          case 1:
+            return '审核中'
+            break;
+          case 2:
+            return '已驳回'
+            break;
+          case 3:
+            return '待安装'
+            break;
+          case 4:
+            return '安装中'
+            break;
+          case 5:
+            return '已安装'
+            break;
+          case 6:
+            return '已撤机'
+            break;
+          default:
+            return '--'
+            break;
 				}
 			},
 		},

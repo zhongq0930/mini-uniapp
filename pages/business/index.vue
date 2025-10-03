@@ -21,29 +21,38 @@
 			<scroll-view scroll-y class="sv" :style="{height:scrollHeight+'px'}" :scroll-top="scrollTop" @scroll="scroll"  @scrolltolower="reachBottom">
 				<view class="page-box" @touchmove="handletouchstart" @touchend="handletouchend">
 					<block v-if="dataList.length > 0">
-						<view class="client" v-for="(items, index) in dataList" :key="index" @click="onItem(items)">
-							<view class="top">
-								<view class="left">
-									<view class="store u-line-1">{{items.name}}</view>
-									<!-- <u-icon name="arrow-right" color="rgb(203,203,203)" :size="26"></u-icon> -->
-								</view>
-								<view :class="colorList[items.is_end]" :style="{color: items.is_end == 0 ? vuex_theme.color: ''}">{{items.is_end | changeStatus}}<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon>
-								</view>
-							</view>
-							<view class="item">
-								<view class="content">
-									<view class="title">￥{{items.money}}</view>
-									<!-- <view class="type">{{ item.goods_attr }}4654987</view> -->
-								</view>
-								<view class="right u-line-1" >{{items.customer ? items.customer.name : ''}}</view>
-							</view>
-							<view class="bottom">
-								<view class="client_time">提交成交：{{timeFormats(items.create_time)}}</view>
-								<view class="u-flex">
-									<view class="btn u-m-l-15 entity" :style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" @click.stop="follow(items.id)">审核</view>
-								</view>
-							</view>
-						</view>
+            <business-item
+                v-for="(items, index) in dataList"
+                :key="index"
+                :item="items"
+                :vuex_theme="vuex_theme"
+                @item-click="onItem"
+                @follow-click="follow"
+            ></business-item>
+
+<!--						<view class="client" v-for="(items, index) in dataList" :key="index" @click="onItem(items)">-->
+<!--							<view class="top">-->
+<!--								<view class="left">-->
+<!--									<view class="store u-line-1">{{items.name}}</view>-->
+<!--									&lt;!&ndash; <u-icon name="arrow-right" color="rgb(203,203,203)" :size="26"></u-icon> &ndash;&gt;-->
+<!--								</view>-->
+<!--								<view :class="colorList[items.is_end]" :style="{color: items.is_end == 0 ? vuex_theme.color: ''}">{{items.is_end | changeStatus}}<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon>-->
+<!--								</view>-->
+<!--							</view>-->
+<!--							<view class="item">-->
+<!--								<view class="content">-->
+<!--									<view class="title">￥{{items.money}}</view>-->
+<!--									&lt;!&ndash; <view class="type">{{ item.goods_attr }}4654987</view> &ndash;&gt;-->
+<!--								</view>-->
+<!--								<view class="right u-line-1" >{{items.customer ? items.customer.name : ''}}</view>-->
+<!--							</view>-->
+<!--							<view class="bottom">-->
+<!--								<view class="client_time">提交成交：{{timeFormats(items.create_time)}}</view>-->
+<!--								<view class="u-flex">-->
+<!--									<view class="btn u-m-l-15 entity" :style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" @click.stop="follow(items.id)">审核</view>-->
+<!--								</view>-->
+<!--							</view>-->
+<!--						</view>-->
 						<u-loadmore :status="listStatus" ></u-loadmore>
 					</block>
 					<u-empty text="暂无数据" v-else  margin-top="100" mode="list"></u-empty>
@@ -121,7 +130,7 @@
 				if (val) {
 					return getImgUrl(val)
 				} else {
-					return '' 
+					return ''
 				}
 			},
 			changeStatus(val){
@@ -151,7 +160,7 @@
 					that.pH = res.windowHeight //windoHeight为窗口高度，主要使用的是这个
 					let scrollH = uni.createSelectorQuery().select(".sv"); //想要获取高度的元素名（class/id）
 					scrollH.boundingClientRect(data=>{
-						let pH = that.pH; 
+						let pH = that.pH;
 						that.scrollHeight = pH - data.top - 5  //计算高度：元素高度=窗口高度-元素距离顶部的距离（data.top）
 					}).exec()
 				}
@@ -170,10 +179,10 @@
 				this.page = 0
 				this.lastPage = false
 				this.getList();
-			} 
+			}
 		},
 		computed: {
-			
+
 		},
 		methods: {
 			// 返回上一页
@@ -240,11 +249,11 @@
 						// 最后一页
 						if(res.data.rows.length == 0) {
 							this.lastPage = true
-						} 
+						}
 						// 第二页开始
 						if(isNextPage) {
 							this.dataList = this.dataList.concat(res.data.rows)
-							return 
+							return
 						}
 						this.dataList = res.data.rows
 					}
@@ -406,7 +415,7 @@
 		}
 		.entity {
 			color: #fff;
-			background-color: #FF6146; 
+			background-color: #FF6146;
 		}
 	}
 }
