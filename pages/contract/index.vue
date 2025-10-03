@@ -20,15 +20,15 @@
 				<u-form-item required label="合同金额:" label-width="160" prop="money">
 					<u-input v-model="form.money" type="digit" :border="border" />
 				</u-form-item>
-				<u-form-item  label="下单时间:" label-width="160" >
-					<u-input type="select" :border="border" :select-open="timeShow && timeText == 'order_time' " v-model="form.order_time" placeholder="选择下单时间" @click="selectTimeShow('order_time')" />
-				</u-form-item>
-				<u-form-item  label="开始时间:" label-width="160" >
-					<u-input type="select" :border="border" :select-open="timeShow && timeText == 'start_time'" v-model="form.start_time" placeholder="选择合同开始时间" @click="selectTimeShow('start_time')" />
-				</u-form-item>
-				<u-form-item  label="结束时间:" label-width="160" >
-					<u-input type="select" :border="border" :select-open="timeShow && timeText == 'end_time'" v-model="form.end_time" placeholder="选择合同结束时间" @click="selectTimeShow('end_time')" />
-				</u-form-item>
+<!--				<u-form-item  label="下单时间:" label-width="160" >-->
+<!--					<u-input type="select" :border="border" :select-open="timeShow && timeText == 'order_time' " v-model="form.order_time" placeholder="选择下单时间" @click="selectTimeShow('order_time')" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item  label="开始时间:" label-width="160" >-->
+<!--					<u-input type="select" :border="border" :select-open="timeShow && timeText == 'start_time'" v-model="form.start_time" placeholder="选择合同开始时间" @click="selectTimeShow('start_time')" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item  label="结束时间:" label-width="160" >-->
+<!--					<u-input type="select" :border="border" :select-open="timeShow && timeText == 'end_time'" v-model="form.end_time" placeholder="选择合同结束时间" @click="selectTimeShow('end_time')" />-->
+<!--				</u-form-item>-->
 				<u-form-item required label="客户签约人:" label-width="160" >
 					<u-input type="select" :border="border" :select-open="contactsShow" v-model="contactsName" placeholder="选择联系人" @click="contactsShow = true" />
 				</u-form-item>
@@ -55,16 +55,17 @@
 				<block v-if="selectProduct.length > 0">
 					<view class="item" v-for="(item,index) in selectProduct" :key="index">
 						<view class="number u-flex">
-							<view class="u-flex-1">序号: {{index+1}}</view>
-							<u-number-box :min="1" v-model="item.nums" :long-press="false" @change="valChange"></u-number-box>
+<!--							<view class="u-flex-1">序号: {{index+1}}</view>-->
+              <view class="u-flex-1 name">{{item.name ? item.name : (item.info ? item.info.name : '')}}</view>
+							<u-number-box :min="1" :max="3" v-model="item.nums" :long-press="false" @change="valChange"></u-number-box>
 						</view>
-						<view class="content u-flex">
-							<view class="u-flex-1 name">{{item.name ? item.name : (item.info ? item.info.name : '')}}</view>
-							<view class="price u-flex">
-								<view class="u-p-r-15" style="font-weight: 600;">￥</view>
-								<u-input class="u-flex-1" :clearable="false" placeholder="请输入价格" v-model="item.price" @input="inputChang" :border="border" />
-							</view>
-						</view>
+<!--						<view class="content u-flex">-->
+<!--							<view class="u-flex-1 name">{{item.name ? item.name : (item.info ? item.info.name : '')}}</view>-->
+<!--							<view class="price u-flex">-->
+<!--								<view class="u-p-r-15" style="font-weight: 600;">￥</view>-->
+<!--								<u-input class="u-flex-1" :clearable="false" placeholder="请输入价格" v-model="item.price" @input="inputChang" :border="border" />-->
+<!--							</view>-->
+<!--						</view>-->
 						<view class="brief u-flex">
 							<view class="">备注：</view>
 							<u-input class="u-flex-1" v-model="item.remarks" :border="border" />
@@ -78,14 +79,14 @@
 				</block>
 				<u-empty text="暂未选择产品" v-else  margin-top="100" mode="list"></u-empty>
 			</view>
-			<view class="u-flex u-m-b-15 u-m-t-15">
-				<view class="u-m-r-15" style="width:150rpx">优惠率：</view>
-				<u-input class="u-flex-1" type="digit" v-model="form.discount_rate" :border="border" @input="inputChang"/>
-			</view>
-			<view class="u-flex u-m-b-15 u-m-t-15">
-				<view class="u-m-r-15" style="width: 150rpx">产品总额：</view>
-				<u-input class="u-flex-1" type="digit" v-model="form.total_price" :border="border" />
-			</view>
+<!--			<view class="u-flex u-m-b-15 u-m-t-15">-->
+<!--				<view class="u-m-r-15" style="width:150rpx">优惠率：</view>-->
+<!--				<u-input class="u-flex-1" type="digit" v-model="form.discount_rate" :border="border" @input="inputChang"/>-->
+<!--			</view>-->
+<!--			<view class="u-flex u-m-b-15 u-m-t-15">-->
+<!--				<view class="u-m-r-15" style="width: 150rpx">产品总额：</view>-->
+<!--				<u-input class="u-flex-1" type="digit" v-model="form.total_price" :border="border" />-->
+<!--			</view>-->
 			<view class="u-m-t-40" style="text-align: center;">
 				<u-button class="u-m-l-15" type="success"  @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true">确定提交</u-button>
 			</view>
@@ -388,18 +389,17 @@
 		},
 		onShow() {
 			if(!this.$u.test.isEmpty(this.vuex_selectProduct)) {
-				// 已选产品数据处理
-				this.vuex_selectProduct.forEach((item,index)=>{
-					let filter = this.selectProduct.find(i => {
-						return item.id == i.id
-					})
-					//  没有的，添加到 list 列表
-					if(filter == undefined) {
-						this.selectProduct.push(item)
-					}
-				})
-				// 计算价格
-				this.count_price()
+        // 单选实现：清空现有产品，只添加最新选择的产品
+        this.selectProduct = []; // 先清空现有产品
+        this.vuex_selectProduct.forEach((item,index)=>{
+          // 因为是单选，我们只需要第一个产品
+          this.selectProduct.push(item);
+          return false; // 只添加第一个产品后就退出循环
+        })
+        // 计算价格
+        this.count_price();
+        // 清空vuex中的已选产品，防止返回时再次添加
+        this.$u.vuex('vuex_selectProduct', '');
 			}
 		},
 		// 必须要在onReady生命周期，因为onLoad生命周期组件可能尚未创建完毕
@@ -420,6 +420,10 @@
 				this.$u.api.getBaseConfig().then((res) => {
 					if(res.code == 1){
 						this.form.number = res.data.cprefix ? this.prefiex(res.data.cprefix) :  this.$u.timeFormat('','yyyymmddhhMMss')
+            this.form.name = this.form.number
+            this.form.money = 1
+            this.form.order_admin_id = 1
+            this.form.end_time = '2099-12-31 23:59'
 					}
 				})
 			},
@@ -563,29 +567,29 @@
 							remark: this.contract_id ? this.contractData.remark : '',
 						};
 						let rules = {
-							number: [
-								// 对first_consume字段进行必填验证
-								{
-									required: true,
-									message: '请输入合同编号',
-									trigger: ['change','blur']
-								},
-							],
-							name: [
-								// 对first_consume字段进行必填验证
-								{
-									required: true,
-									message: '请输入合同名字',
-									trigger: ['change','blur']
-								},
-							],
-							money: [
-								{
-									required: true,
-									message: '请输入合同金额',
-									trigger: ['change','blur']
-								},
-							],
+							// number: [
+							// 	// 对first_consume字段进行必填验证
+							// 	{
+							// 		required: true,
+							// 		message: '请输入合同编号',
+							// 		trigger: ['change','blur']
+							// 	},
+							// ],
+							// name: [
+							// 	// 对first_consume字段进行必填验证
+							// 	{
+							// 		required: true,
+							// 		message: '请输入合同名字',
+							// 		trigger: ['change','blur']
+							// 	},
+							// ],
+							// money: [
+							// 	{
+							// 		required: true,
+							// 		message: '请输入合同金额',
+							// 		trigger: ['change','blur']
+							// 	},
+							// ],
 						};
 						this.fields.map(item => {
 							// 编辑场景
