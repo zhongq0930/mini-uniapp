@@ -86,27 +86,33 @@
 					<!-- 商机 -->
 					<block v-if="current == 2">
 						<block v-if="businessList.length > 0">
-							<view class="list-view" v-for="(item,index) in businessList" :key="index" @click="lookDetails(item)">
-								<view class="top">
-									<view class="left u-flex-1">{{item.name}}</view>
-									<view class="right u-flex" :style="{color: vuex_theme.color}">{{item.is_end | is_endStatus}}<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon></view>
-								</view>
-								<view class="item" >
-									<!-- <view class="left">
-										<image :src="items.fitting.product.image " mode="aspectFill" />
-									</view> -->
-									<view class="content">
-										<view class="title u-line-2" style="color: #FF0000;">
-											<text>￥{{item.money}}</text>
-										</view>
-										<view class="type">备注: {{item.remark}}</view>
-									</view>
-								</view>
-								<view class="bottom">
-									<view class="time">预计成交：{{timeFormats(item.deal_time)}}</view>
-									<view class="btn entity" :style="{backgroundColor: vuex_theme.color}" @click.stop="follow(item.id)">跟进</view>
-								</view>
-							</view>
+              <business-item
+                  v-for="(items, index) in businessList"
+                  :key="index"
+                  :item="items"
+                  :vuex_theme="vuex_theme"
+              />
+<!--							<view class="list-view" v-for="(item,index) in businessList" :key="index" @click="lookDetails(item)">-->
+<!--								<view class="top">-->
+<!--									<view class="left u-flex-1">{{item.name}}</view>-->
+<!--									<view class="right u-flex" :style="{color: vuex_theme.color}">{{item.is_end | is_endStatus}}<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon></view>-->
+<!--								</view>-->
+<!--								<view class="item" >-->
+<!--									&lt;!&ndash; <view class="left">-->
+<!--										<image :src="items.fitting.product.image " mode="aspectFill" />-->
+<!--									</view> &ndash;&gt;-->
+<!--									<view class="content">-->
+<!--										<view class="title u-line-2" style="color: #FF0000;">-->
+<!--											<text>￥{{item.money}}</text>-->
+<!--										</view>-->
+<!--										<view class="type">备注: {{item.remark}}</view>-->
+<!--									</view>-->
+<!--								</view>-->
+<!--								<view class="bottom">-->
+<!--									<view class="time">预计成交：{{timeFormats(item.deal_time)}}</view>-->
+<!--									<view class="btn entity" :style="{backgroundColor: vuex_theme.color}" @click.stop="follow(item.id)">跟进</view>-->
+<!--								</view>-->
+<!--							</view>-->
 							<u-loadmore :status="businessStatus" ></u-loadmore>
 						</block>
 						<u-empty text="暂无数据" v-else  margin-top="100" mode="list"></u-empty>
@@ -264,16 +270,6 @@
 					// 	show: true,
 					// },
 					{
-						text: '转移客户',
-						icon: 'share',
-						show: true,
-					},
-					{
-						text: '删除客户',
-						icon: 'trash',
-						show: true,
-					},
-					{
 						text: '添加商机',
 						icon: 'plus',
 						show: true,
@@ -288,46 +284,46 @@
 						icon: 'plus',
 						show: true,
 					},
-					{
-						text: '添加联系',
-						icon: 'plus',
-						show: true,
-					},
-					{
-						text: '发邮件',
-						icon: 'email',
-						show: true,
-					},
-					{
-						text: '发信息',
-						icon: 'email',
-						show: true,
-					},
-					{
-						text: '申请发票',
-						icon: 'order',
-						show: true,
-					},
-					{
-						text: '客户分享',
-						icon: 'share',
-						show: false,
-					},
-					{
-						text: '删除分享',
-						icon: 'trash',
-						show: false,
-					},
-					{
-						text: '成交',
-						icon: 'checkmark-circle',
-						show: false,
-					},
-					{
-						text: '查看日志',
-						icon: 'calendar',
-						show: true,
-					},
+					// {
+					// 	text: '添加联系',
+					// 	icon: 'plus',
+					// 	show: true,
+					// },
+					// {
+					// 	text: '发邮件',
+					// 	icon: 'email',
+					// 	show: true,
+					// },
+					// {
+					// 	text: '发信息',
+					// 	icon: 'email',
+					// 	show: true,
+					// },
+					// {
+					// 	text: '申请发票',
+					// 	icon: 'order',
+					// 	show: true,
+					// },
+					// {
+					// 	text: '客户分享',
+					// 	icon: 'share',
+					// 	show: false,
+					// },
+					// {
+					// 	text: '删除分享',
+					// 	icon: 'trash',
+					// 	show: false,
+					// },
+					// {
+					// 	text: '成交',
+					// 	icon: 'checkmark-circle',
+					// 	show: false,
+					// },
+					// {
+					// 	text: '查看日志',
+					// 	icon: 'calendar',
+					// 	show: true,
+					// },
 				],
 				recordList:[],
 				contactList: [],

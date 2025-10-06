@@ -50,7 +50,9 @@ export default {
     // 跟进操作
     onFollowClick: function() {
       if (this.item && this.item.id) {
-        this.$emit('follow-click', this.item.id);
+        this.$u.route('pages/business/followUp',{
+          id: this.item.id
+        });
       }
     },
 

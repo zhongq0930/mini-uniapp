@@ -26,9 +26,7 @@
                 :key="index"
                 :item="items"
                 :vuex_theme="vuex_theme"
-                @item-click="onItem"
-                @follow-click="follow"
-            ></business-item>
+            />
 
 <!--						<view class="client" v-for="(items, index) in dataList" :key="index" @click="onItem(items)">-->
 <!--							<view class="top">-->
@@ -279,25 +277,25 @@
 				this.page = 0
 				this.getList()
 			},
-			// 查看详情
-			onItem(val) {
-        this.$u.route('pages/business/addBusiness/index',{
-          id: val.id,
-          type: 'edit',
-        });
-				// this.$u.route('pages/business/detail',{
-				// 	id: val.id
-				// });
-			},
-			// 跟进
-			follow(id) {
-        this.$u.route('pages/contract/index',{
-          id: id
-        });
-				// this.$u.route('pages/business/followUp',{
-				// 	id: id
-				// });
-			},
+			// // 查看详情
+			// onItem(val) {
+      //   this.$u.route('pages/business/addBusiness/index',{
+      //     id: val.id,
+      //     type: 'edit',
+      //   });
+			// 	// this.$u.route('pages/business/detail',{
+			// 	// 	id: val.id
+			// 	// });
+			// },
+			// // 跟进
+			// follow(id) {
+      //   this.$u.route('pages/contract/index',{
+      //     id: id
+      //   });
+			// 	// this.$u.route('pages/business/followUp',{
+			// 	// 	id: id
+			// 	// });
+			// },
 			// 添加商机
 			onAdd(){
 					// 微信小程序订阅消息 因为是一次性订阅所以暂时每个点击事件埋下订阅事件

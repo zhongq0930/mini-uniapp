@@ -1,16 +1,16 @@
 <template>
 	<view style="overflow:hidden">
 		<view class="set-box" v-if="showForm">
-      <u-cell-group>
-        <u-cell-item title="商机名称" :border-bottom="false" :arrow="false" is-link="false">{{ form.name }}</u-cell-item>
-      </u-cell-group>
+<!--      <u-cell-group>-->
+<!--        <u-cell-item title="商机名称" :border-bottom="false" :arrow="false" is-link="false">{{ form.name }}</u-cell-item>-->
+<!--      </u-cell-group>-->
 			<u-form :model="form" ref="uForm" :error-type="errorType">
 				<u-form-item required label="客户:" label-width="160" >
 					<u-input type="select" :border="border" :select-open="selectShow" v-model="customerName" placeholder="选择客户" @click="selectShow = true" />
 				</u-form-item>
-				<u-form-item required label="商机名称:" label-width="160" prop="name">
-					<u-input v-model="form.name" :border="border" />
-				</u-form-item>
+<!--				<u-form-item required label="商机名称:" label-width="160" prop="name">-->
+<!--					<u-input v-model="form.name" :border="border" />-->
+<!--				</u-form-item>-->
 <!--				<u-form-item label="预算金额:" label-width="160" >-->
 <!--					<u-input type="digit" v-model="form.money" :border="border" />-->
 <!--				</u-form-item>-->
@@ -240,14 +240,14 @@
 							total_price :  this.business_id ? this.businessData.total_price : '',
 						};
 						let rules = {
-							name: [
-								{
-									required: true,
-									message: '请输入商机名称',
-									// 可以单个或者同时写两个触发验证方式
-									trigger: ['change', 'blur']
-								}
-							],
+							// name: [
+							// 	{
+							// 		required: true,
+							// 		message: '请输入商机名称',
+							// 		// 可以单个或者同时写两个触发验证方式
+							// 		trigger: ['change', 'blur']
+							// 	}
+							// ],
 							mobile: [
 								{
 									// 自定义验证函数，见上说明

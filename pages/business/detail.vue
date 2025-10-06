@@ -121,7 +121,7 @@
 						text: '关联联系人',
 					},
 					{
-						text: '发邮件',
+						text: '发起审核',
 					},
 					{
 						text: '发信息',
@@ -359,11 +359,45 @@
 						});
 						break;
 					case 2:
-						this.$u.route('pages/send/index',{
-							type:'email',
-							id: this.business_id,
-							types: 'business',
-						}); 
+            const that = this;
+            // 发起审核（原为发邮件）
+            if (that.businessData.status !== 0 && that.businessData.status !== 2) {
+              // 如果status不等于0或者2，则提示当前状态不可发起审核
+              uni.showToast({
+                title: '当前状态不可发起审核',
+                icon: 'none'
+              });
+              return;
+            }
+
+            this.$u.route('pages/contract/index',{
+              type:'add',
+              customer_id:this.customer_id
+            });
+
+            // 如果可以发起审核，则请求接口
+            // that.$u.api.onBusinessAudit({
+            //   id: that.business_id
+            // }).then(function(res) {
+            //   if (res.code == 1) {
+            //     uni.showToast({
+            //       title: '发起审核成功',
+            //       icon: 'success'
+            //     });
+            //     // 刷新数据
+            //     that.getData();
+            //   } else {
+            //     uni.showToast({
+            //       title: res.msg || '发起审核失败',
+            //       icon: 'none'
+            //     });
+            //   }
+            // }).catch(function(err) {
+            //   uni.showToast({
+            //     title: '请求失败',
+            //     icon: 'none'
+            //   });
+            // });
 						break;
 					case 3:
 						this.$u.route('pages/send/index',{

@@ -5,12 +5,12 @@
 				<u-alert-tips type="warning" title="已经审核通过的合同只能修改备注 " description=" " ></u-alert-tips>
 			</block>
 			<u-form :model="form" ref="uForm" :error-type="errorType">
-				<u-form-item required label="合同编号:" label-width="160" prop="number">
-					<u-input v-model="form.number" :border="border" placeholder="请填写合同编号" />
-				</u-form-item>
-				<u-form-item required label="合同名称:" label-width="160" prop="name">
-					<u-input v-model="form.name" :border="border" />
-				</u-form-item>
+<!--				<u-form-item required label="合同编号:" label-width="160" prop="number">-->
+<!--					<u-input v-model="form.number" :border="border" placeholder="请填写合同编号" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item required label="合同名称:" label-width="160" prop="name">-->
+<!--					<u-input v-model="form.name" :border="border" />-->
+<!--				</u-form-item>-->
 				<u-form-item required label="选择客户:" label-width="160">
 					<u-input type="select" :border="border" :select-open="selectShow" v-model="customerName" disabledColor="#f5f7fa" :disabled="type == 'edit'" placeholder="选择客户" @click="type == 'add' ? selectShow = true : ''" />
 				</u-form-item>
@@ -421,8 +421,6 @@
 					if(res.code == 1){
 						this.form.number = res.data.cprefix ? this.prefiex(res.data.cprefix) :  this.$u.timeFormat('','yyyymmddhhMMss')
             this.form.name = this.form.number
-            this.form.money = 1
-            this.form.order_admin_id = 1
             this.form.end_time = '2099-12-31 23:59'
 					}
 				})
@@ -1311,6 +1309,10 @@
 .set-box {
   padding: 0rpx 22rpx;
   margin-bottom: 80rpx;
+  //.u-cell {
+  //  padding: 26rpx 0 !important;
+  //}
+
   .cif-title {
 		padding: 22rpx 0;
 		.text {
