@@ -45,6 +45,30 @@ export default {
       default: function() { return {}; }
     }
   },
+  computed: {
+    statusText: function() {
+      // 将原来的方法实现移到这里
+      switch (this.status) {
+        case 0:
+          return '待审核'
+        case 1:
+          return '审核中'
+        case 2:
+          return '已驳回'
+        case 3:
+          return '已驳回'
+        case 4:
+          return '安装中'
+        case 5:
+          return '已安装'
+        case 6:
+          return '已撤机'
+          // 其他case分支
+        default:
+          return '未知状态'
+      }
+    }
+  },
   methods: {
     // 格式化时间
     timeFormats: function(val) {

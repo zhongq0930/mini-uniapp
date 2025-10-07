@@ -241,12 +241,12 @@
 					{
 						name: '商机',
 					},
-					{
-						name: '合同',
-					},
-					{
-						name: '回款',
-					}
+					// {
+					// 	name: '合同',
+					// },
+					// {
+					// 	name: '回款',
+					// }
 				],
 				moreList: [
 					{
@@ -274,16 +274,16 @@
 						icon: 'plus',
 						show: true,
 					},
-					{
-						text: '添加合同',
-						icon: 'plus',
-						show: true,
-					},
-					{
-						text: '添加回款',
-						icon: 'plus',
-						show: true,
-					},
+					// {
+					// 	text: '添加合同',
+					// 	icon: 'plus',
+					// 	show: true,
+					// },
+					// {
+					// 	text: '添加回款',
+					// 	icon: 'plus',
+					// 	show: true,
+					// },
 					// {
 					// 	text: '添加联系',
 					// 	icon: 'plus',
@@ -676,14 +676,14 @@
 							}.bind(this)
 						});
 						break;
+					// case "添加商机":
+					// 	// 添加商机
+					// 	this.$u.route('pages/business/addBusiness/index',{
+					// 		type:'add',
+					// 		customer_id:this.customer_id
+					// 	})
+					// 	break;
 					case "添加商机":
-						// 添加商机
-						this.$u.route('pages/business/addBusiness/index',{
-							type:'add',
-							customer_id:this.customer_id
-						})
-						break;
-					case "添加合同":
 						this.$u.route('pages/contract/index',{
 							type:'add',
 							customer_id:this.customer_id

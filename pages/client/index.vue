@@ -176,7 +176,7 @@
 		onShow(){
 			// 是否需要刷新页面
       if (this.is_refresh) {
-				this.is_refresh()
+				this.onRefresh()
       }
 			// 是否有筛选数据 重新加载数据
 			if(!this.$u.test.isEmpty(this.vuex_filter.filter)) {

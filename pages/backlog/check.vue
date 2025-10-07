@@ -29,7 +29,7 @@
 				<u-form-item label="客户签约人:" label-width="160" >
 					<u-input disabled  :border="true" placeholder="暂无" v-model="contactsName"  />
 				</u-form-item>
-				<u-form-item label="公司签约人:" label-width="160">
+				<u-form-item label="业务员:" label-width="160">
 					<u-input disabled  :border="true" placeholder="暂无" v-model="companyName"  />
 				</u-form-item>
 				<u-form-item label="审批人:" label-width="160" >
@@ -74,14 +74,14 @@
 				</block>
 				<u-empty text="暂未选择产品" v-else  margin-top="100" mode="list"></u-empty>
 			</view>
-			<view class="u-flex u-m-b-15 u-m-t-15">
-				<view class="u-m-r-15" style="width:150rpx">优惠率：</view>
-				<u-input class="u-flex-1" disabled placeholder="暂无" v-model="form.discount_rate" :border="true" @input="inputChang"/>
-			</view>
-			<view class="u-flex u-m-b-15 u-m-t-15">
-				<view class="u-m-r-15" style="width: 150rpx">总额：</view>
-				<u-input class="u-flex-1" placeholder="暂无" disabled v-model="form.total_price" :border="true" />
-			</view>
+<!--			<view class="u-flex u-m-b-15 u-m-t-15">-->
+<!--				<view class="u-m-r-15" style="width:150rpx">优惠率：</view>-->
+<!--				<u-input class="u-flex-1" disabled placeholder="暂无" v-model="form.discount_rate" :border="true" @input="inputChang"/>-->
+<!--			</view>-->
+<!--			<view class="u-flex u-m-b-15 u-m-t-15">-->
+<!--				<view class="u-m-r-15" style="width: 150rpx">总额：</view>-->
+<!--				<u-input class="u-flex-1" placeholder="暂无" disabled v-model="form.total_price" :border="true" />-->
+<!--			</view>-->
 			<!-- 底部按钮 -->
 			<view class="bottom-btn u-border-top" >
 				<view class="btn primary" @click="goCheckLog">审核日志</view>
