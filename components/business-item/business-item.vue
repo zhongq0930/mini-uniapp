@@ -13,7 +13,13 @@
     </view>
     <view class="bottom">
       <view class="client_time">提交时间：{{ timeFormats(item.create_time) }}</view>
-      <view class="btn u-m-l-15 entity" @click.stop="onFollowClick">跟进</view>
+      <view
+          class="btn u-m-l-15 entity"
+          @click.stop="onFollowClick"
+          v-if="item.status === 0 || item.status === 3"
+      >
+      {{ item.status === 0 ? '提审核' : '报安装' }}
+    </view>
     </view>
   </view>
 </template>
@@ -41,9 +47,13 @@ export default {
     // 查看详情 - 跳转到detail页面
     onItemClick: function() {
       if (this.item && this.item.id) {
-        this.$u.route('pages/business/detail', {
-          id: this.item.id
+        this.$u.route('pages/contract/index',{
+          id: this.item.contract_id,
+          type: 'edit'
         });
+        // this.$u.route('pages/business/detail', {
+        //   id: this.item.id
+        // });
       }
     },
 
