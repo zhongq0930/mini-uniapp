@@ -2,12 +2,12 @@
 	<view>
 		<view class="set-box">
 			<u-form :model="form" ref="uForm">
-				<u-form-item label="合同编号:" label-width="160" prop="number">
-					<u-input disabled v-model="form.number"  :border="true" placeholder="暂无" />
-				</u-form-item>
-				<u-form-item label="合同名称:" label-width="160" prop="name">
-					<u-input disabled v-model="form.name" placeholder="暂无" :border="true" />
-				</u-form-item>
+<!--				<u-form-item label="合同编号:" label-width="160" prop="number">-->
+<!--					<u-input disabled v-model="form.number"  :border="true" placeholder="暂无" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item label="合同名称:" label-width="160" prop="name">-->
+<!--					<u-input disabled v-model="form.name" placeholder="暂无" :border="true" />-->
+<!--				</u-form-item>-->
 				<u-form-item label="选择客户:" label-width="160">
 					<u-input disabled  :border="true" placeholder="暂无" v-model="customerName"   />
 				</u-form-item>
@@ -17,15 +17,15 @@
 				<u-form-item label="合同金额:" label-width="160" prop="money">
 					<u-input disabled v-model="form.money" placeholder="暂无" :border="true" />
 				</u-form-item>
-				<u-form-item  label="下单时间:" label-width="160" >
-					<u-input disabled  :border="true" placeholder="暂无" v-model="form.order_time" />
-				</u-form-item>
-				<u-form-item label="开始时间:" label-width="160" >
-					<u-input disabled  :border="true" placeholder="暂无" v-model="form.start_time" />
-				</u-form-item>
-				<u-form-item label="结束时间:" label-width="160" >
-					<u-input disabled  :border="true" placeholder="暂无" v-model="form.end_time" />
-				</u-form-item>
+<!--				<u-form-item  label="下单时间:" label-width="160" >-->
+<!--					<u-input disabled  :border="true" placeholder="暂无" v-model="form.order_time" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item label="开始时间:" label-width="160" >-->
+<!--					<u-input disabled  :border="true" placeholder="暂无" v-model="form.start_time" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item label="结束时间:" label-width="160" >-->
+<!--					<u-input disabled  :border="true" placeholder="暂无" v-model="form.end_time" />-->
+<!--				</u-form-item>-->
 				<u-form-item label="客户签约人:" label-width="160" >
 					<u-input disabled  :border="true" placeholder="暂无" v-model="contactsName"  />
 				</u-form-item>

@@ -303,7 +303,7 @@
 				// flow_business 商机跟进通知
 					this.$reuse.subscriptionInfo('flow_business');
 				//#endif
-				this.$u.route('pages/business/addBusiness/index',{type:'add'})
+				this.$u.route('pages/contract/index',{type:'add'})
 			},
 		},
 	}

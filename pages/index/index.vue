@@ -37,10 +37,10 @@
 					<u-icon name="daiban"  custom-prefix="custom-icon"  size="42" color="#29AC66"></u-icon>
 					<view class="u-p-l-10">待办（{{datatype.text}}）</view>
 				</view>
-				<view class="left-icon u-flex" @click="lookMore(1)">
-					<u-tag :show="count > 0" size="mini" :text="count" shape="circle" mode="dark" :bg-color="vuex_theme.color"/>
-					<u-icon name="arrow-right" ></u-icon>
-				</view>
+<!--				<view class="left-icon u-flex" @click="lookMore(1)">-->
+<!--					<u-tag :show="count > 0" size="mini" :text="count" shape="circle" mode="dark" :bg-color="vuex_theme.color"/>-->
+<!--					<u-icon name="arrow-right" ></u-icon>-->
+<!--				</view>-->
 			</view>
 			<u-grid :col="4" :border="false">
 				<u-grid-item v-for="(item, index) in list" :index="index"  :key="index" @click="onBacklog(item,index)">
@@ -147,7 +147,7 @@
 					},
 					{
 						amount: 0,
-						name: '待审合同',
+						name: '待审商机',
 						url: '/pages/backlog/list?type=0',
 					},
 					// {
@@ -185,16 +185,16 @@
 					},
 					{
 						name: '建商机',
-						url: 'pages/business/addBusiness/index?type=add',
+						url: 'pages/contract/index?type=add',
 						icon: 'xinjianshangji',
 						color: '#FF5252',
 					},
-					{
-						name: '建合同',
-						url: 'pages/contract/index?type=add',
-						icon: 'xinjianhetong',
-						color: '#EB7411',
-					},
+					// {
+					// 	name: '提商机',
+					// 	url: 'pages/contract/index?type=edit',
+					// 	icon: 'xinjianhetong',
+					// 	color: '#EB7411',
+					// },
 					// {
 					// 	name: '建回款',
 					// 	url: 'pages/receivables/manage?type=add',
@@ -219,12 +219,12 @@
 					// 	icon: 'lianxiren',
 					// 	color: '#01AB3E',
 					// },
-					// {
-					// 	name: '外访签到',
-					// 	url: 'pages/more/sign',
-					// 	icon: 'kaoqinqiandao',
-					// 	color: '#F5A625',
-					// },
+					{
+						name: '外访签到',
+						url: 'pages/more/sign',
+						icon: 'kaoqinqiandao',
+						color: '#F5A625',
+					},
 				],
 				chartData:{
 					categories:[
@@ -390,7 +390,7 @@
 								case '到期合同':
 									item.amount = this.homeData.contract_expire
 									break;
-								case '待审合同':
+								case '待审商机':
 									item.amount = this.homeData.contract_flow?this.homeData.contract_flow:0
 									break;
 								case '待审回款':

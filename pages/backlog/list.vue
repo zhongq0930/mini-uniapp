@@ -55,16 +55,16 @@
 				tapList: [
 					{
 						id: 'contract',
-						name: '合同审批 '
+						name: '商机审核'
 					},
-					{
-						id: 'receivables',
-						name: '回款审批'
-					},
-					{
-						id: 'invoice',
-						name: '发票审批'
-					}
+					// {
+					// 	id: 'receivables',
+					// 	name: '回款审批'
+					// },
+					// {
+					// 	id: 'invoice',
+					// 	name: '发票审批'
+					// }
 				],
 				current: 0,
 				types: 'contract',
@@ -222,30 +222,30 @@
 				this.getList()
 			},
 			// 查看详情
-			onItem(val) {
-				switch (this.current){
-					case 0:
-						this.$u.route('pages/contract/index',{
-							id: val.id,
-							type: 'edit'
-						});
-						break;
-					case 1:
-						this.$u.route('pages/receivables/manage',{
-							id: val.id,
-							type: 'edit'
-						});
-						break
-					case 2:
-						this.$u.route('pages/invoice/apply',{
-							type: 'edit',
-							id: val.id
-						});
-						break
-					default:
-						break;
-				}
-			},
+			// onItem(val) {
+			// 	switch (this.current){
+			// 		case 0:
+			// 			this.$u.route('pages/contract/index',{
+			// 				id: val.id,
+			// 				type: 'edit'
+			// 			});
+			// 			break;
+			// 		case 1:
+			// 			this.$u.route('pages/receivables/manage',{
+			// 				id: val.id,
+			// 				type: 'edit'
+			// 			});
+			// 			break
+			// 		case 2:
+			// 			this.$u.route('pages/invoice/apply',{
+			// 				type: 'edit',
+			// 				id: val.id
+			// 			});
+			// 			break
+			// 		default:
+			// 			break;
+			// 	}
+			// },
 			// 审核
 			onCheck(id) {
 				let url = ''

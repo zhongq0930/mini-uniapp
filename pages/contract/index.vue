@@ -14,9 +14,9 @@
 				<u-form-item required label="选择客户:" label-width="160">
 					<u-input type="select" :border="border" :select-open="selectShow" v-model="customerName" disabledColor="#f5f7fa" :disabled="type == 'edit'" placeholder="选择客户" @click="type == 'add' ? selectShow = true : ''" />
 				</u-form-item>
-				<u-form-item required label="选择商机:" label-width="160">
-					<u-input type="select" :border="border" :select-open="businessShow" v-model="businessName" disabledColor="#f5f7fa" :disabled="type == 'edit'" placeholder="请选商机" @click="type == 'add' ? businessShow = true : ''" />
-				</u-form-item>
+<!--				<u-form-item required label="选择商机:" label-width="160">-->
+<!--					<u-input type="select" :border="border" :select-open="businessShow" v-model="businessName" disabledColor="#f5f7fa" :disabled="type == 'edit'" placeholder="请选商机" @click="type == 'add' ? businessShow = true : ''" />-->
+<!--				</u-form-item>-->
 				<u-form-item required label="合同金额:" label-width="160" prop="money">
 					<u-input v-model="form.money" type="digit" :border="border" />
 				</u-form-item>
@@ -32,9 +32,9 @@
 				<u-form-item required label="客户签约人:" label-width="160" >
 					<u-input type="select" :border="border" :select-open="contactsShow" v-model="contactsName" placeholder="选择联系人" @click="contactsShow = true" />
 				</u-form-item>
-				<u-form-item required label="公司签约人:" label-width="160">
-					<u-input type="select" :border="border" :select-open="companyShow" v-model="companyName" placeholder="请选择" @click="companyShow = true" />
-				</u-form-item>
+<!--				<u-form-item required label="公司签约人:" label-width="160">-->
+<!--					<u-input type="select" :border="border" :select-open="companyShow" v-model="companyName" placeholder="请选择" @click="companyShow = true" />-->
+<!--				</u-form-item>-->
 				<u-form-item required label="审批人:" label-width="160" >
 					<u-input type="select" :disabled="flowConfig.config != 0" disabledColor="#f5f7fa"  :border="border" :select-open="adminShow" v-model="adminName" placeholder="请选择审批人" @click="type == 'add' ? (flowConfig.config == 0 ? adminShow = true : '' ) : adminShow = true " />
 				</u-form-item>
@@ -377,11 +377,11 @@
 				this.getFields()
 			}
 			this.type = e.type
-			if(this.type == "edit") {
-				uni.setNavigationBarTitle({
-					title: '编辑合同'
-				});
-			}
+			// if(this.type == "edit") {
+			// 	uni.setNavigationBarTitle({
+			// 		title: '编辑合同'
+			// 	});
+			// }
 			// 设定时间选择器最大时间和当前时间
 			this.minDate = this.$u.timeFormat(new Date(), 'yyyy-mm-dd')
 			this.maxDate = (parseInt(this.$u.timeFormat(new Date(), 'yyyy')) + 1) + this.$u.timeFormat(new Date(), '-mm-dd')
@@ -396,11 +396,13 @@
           this.selectProduct.push(item);
           return false; // 只添加第一个产品后就退出循环
         })
-        // 计算价格
-        this.count_price();
+
         // 清空vuex中的已选产品，防止返回时再次添加
         this.$u.vuex('vuex_selectProduct', '');
 			}
+
+      // 计算价格
+      this.count_price();
 		},
 		// 必须要在onReady生命周期，因为onLoad生命周期组件可能尚未创建完毕
 		onReady() {
@@ -421,6 +423,7 @@
 					if(res.code == 1){
 						this.form.number = res.data.cprefix ? this.prefiex(res.data.cprefix) :  this.$u.timeFormat('','yyyymmddhhMMss')
             this.form.name = this.form.number
+            this.form.money = '0.00'
             this.form.end_time = '2099-12-31 23:59'
 					}
 				})
@@ -452,6 +455,7 @@
 					id: this.contract_id
 				}).then(res => {
 					if(res.code == 1 ) {
+            this.flowConfig = res.data
 						this.contractData = res.data.row
 						// 数据赋值
 						let data = res.data.row
@@ -583,7 +587,7 @@
 							// ],
 							// money: [
 							// 	{
-							// 		required: true,
+							// 		required: false,
 							// 		message: '请输入合同金额',
 							// 		trigger: ['change','blur']
 							// 	},
@@ -1200,12 +1204,14 @@
 				}
 				// 最后赋值到data中渲染到页面
 				this.form.total_price = total.toFixed(2)
-				
+        this.form.money = this.form.total_price
 			},
 
 			// 修确认提交
 			submit() {
 				console.log(this.form)
+        this.form.money = this.form.total_price
+
 				if(this.$u.test.isEmpty(this.form.customer_id)) {
 					// 提示
 					uni.showToast({

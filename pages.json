@@ -121,7 +121,7 @@
 		{
 			"path": "pages/contract/index",
 			"style": {
-				"navigationBarTitleText": "添加合同",
+				"navigationBarTitleText": "商机提报",
 				"enablePullDownRefresh": false
 			}
 		},

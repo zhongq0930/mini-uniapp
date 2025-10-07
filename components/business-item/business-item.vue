@@ -15,11 +15,18 @@
       <view class="client_time">提交时间：{{ timeFormats(item.create_time) }}</view>
       <view
           class="btn u-m-l-15 entity"
-          @click.stop="onFollowClick"
-          v-if="item.status === 0 || item.status === 3"
+          @click.stop="onContractClick"
+          v-if="item.status === 0 || item.status === 2"
       >
-      {{ item.status === 0 ? '提审核' : '报安装' }}
-    </view>
+        提审核
+      </view>
+      <view
+          class="btn u-m-l-15 entity"
+          @click.stop="onInstallClick"
+          v-if="item.status === 3"
+      >
+        报安装
+      </view>
     </view>
   </view>
 </template>
@@ -58,12 +65,46 @@ export default {
     },
 
     // 跟进操作
-    onFollowClick: function() {
-      if (this.item && this.item.id) {
-        this.$u.route('pages/business/followUp',{
-          id: this.item.id
+    onContractClick: function() {
+      if (this.item.status !== 0 && this.item.status !== 2) {
+        // 如果status不等于0或者2，则提示当前状态不可发起审核
+        uni.showToast({
+          title: '当前状态不可发起审核',
+          icon: 'none'
         });
+        return;
       }
+
+      const that = this
+      // 如果可以发起审核，则请求接口
+      that.$u.api.onBusinessAudit({
+        id: that.item.id
+      }).then(function(res) {
+        if (res.code == 1) {
+          uni.showToast({
+            title: '发起审核成功',
+            icon: 'success'
+          });
+          // 刷新数据
+          that.item.status = 1;
+        } else {
+          uni.showToast({
+            title: res.msg || '发起审核失败',
+            icon: 'none'
+          });
+        }
+      }).catch(function(err) {
+        uni.showToast({
+          title: '请求失败',
+          icon: 'none'
+        });
+      });
+
+      // if (this.item && this.item.id) {
+      //   this.$u.route('pages/business/followUp',{
+      //     id: this.item.id
+      //   });
+      // }
     },
 
     // 获取状态文本
