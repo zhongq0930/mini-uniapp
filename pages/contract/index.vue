@@ -2,7 +2,7 @@
 	<view style="overflow:hidden">
 		<view class="set-box" v-if="showForm">
 			<block v-if="check_status == '2'">
-				<u-alert-tips type="warning" title="已经审核通过的合同只能修改备注 " description=" " ></u-alert-tips>
+				<u-alert-tips type="warning" title="已经审核通过的商机不能修改 " description=" " ></u-alert-tips>
 			</block>
 			<u-form :model="form" ref="uForm" :error-type="errorType">
 <!--				<u-form-item required label="合同编号:" label-width="160" prop="number">-->
@@ -17,8 +17,8 @@
 <!--				<u-form-item required label="选择商机:" label-width="160">-->
 <!--					<u-input type="select" :border="border" :select-open="businessShow" v-model="businessName" disabledColor="#f5f7fa" :disabled="type == 'edit'" placeholder="请选商机" @click="type == 'add' ? businessShow = true : ''" />-->
 <!--				</u-form-item>-->
-				<u-form-item required label="合同金额:" label-width="160" prop="money">
-					<u-input v-model="form.money" type="digit" :border="border" />
+				<u-form-item required label="设备总数:" label-width="160" prop="money">
+					<u-input v-model="form.money" disabled type="number" :border="border" />
 				</u-form-item>
 <!--				<u-form-item  label="下单时间:" label-width="160" >-->
 <!--					<u-input type="select" :border="border" :select-open="timeShow && timeText == 'order_time' " v-model="form.order_time" placeholder="选择下单时间" @click="selectTimeShow('order_time')" />-->
@@ -423,7 +423,7 @@
 					if(res.code == 1){
 						this.form.number = res.data.cprefix ? this.prefiex(res.data.cprefix) :  this.$u.timeFormat('','yyyymmddhhMMss')
             this.form.name = this.form.number
-            this.form.money = '0.00'
+            this.form.money = '0'
             this.form.end_time = '2099-12-31 23:59'
 					}
 				})
@@ -1204,7 +1204,7 @@
 				}
 				// 最后赋值到data中渲染到页面
 				this.form.total_price = total.toFixed(2)
-        this.form.money = this.form.total_price
+        this.form.money = total
 			},
 
 			// 修确认提交

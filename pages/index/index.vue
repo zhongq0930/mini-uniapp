@@ -178,13 +178,13 @@
 				],
 				regionList: [
 					{
-						name: '建客户',
+						name: '拜访客户',
 						url: 'pages/client/clientSet/clientSet?type=add',
 						icon: 'xinjiankehu',
 						color: '#1D6FFF',
 					},
 					{
-						name: '建商机',
+						name: '提报商机',
 						url: 'pages/contract/index?type=add',
 						icon: 'xinjianshangji',
 						color: '#FF5252',
@@ -202,7 +202,7 @@
 					// 	color: '#FBB03B',
 					// },
 					{
-						name: '查重',
+						name: '客户查重',
 						url: 'pages/check/index',
 						icon: 'huiyuanchaxun',
 						color: '#1D6FFF',

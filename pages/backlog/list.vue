@@ -20,7 +20,7 @@
 									<view class="title u-line-2">{{typeText}}：￥{{item.money}}</view>
 									<!-- <view class="type">{{ item.goods_attr }}4654987</view> -->
 								</view>
-								<view class="right u-flex-1  u-line-1">{{item.customer.name}}</view>
+								<view class="right u-flex-1  u-line-1">{{item.order_admin.nickname}}</view>
 							</view>
 							<view class="bottom">
 								<view class="client_time">日期：{{timeFormats(item.create_time)}}</view>

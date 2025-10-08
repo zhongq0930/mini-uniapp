@@ -5,15 +5,15 @@
 			<!-- 顶部导航高度 -->
 			<view class="statusBar"></view>
 		</view>
-		<view class="notice">
-			<view class="title">功能模块</view>
-			<u-grid :col="4" :border="false" @click="onGrid" >
-				<u-grid-item v-for="(item, index) in regionList" :index="index" :key="index">
-					<u-icon class="u-p-b-15" :name="item.icon" custom-prefix="custom-icon" :size="46" :color="item.color"></u-icon>
-					<text class="grid-text">{{ item.name }}</text>
-				</u-grid-item>
-			</u-grid>
-		</view>
+<!--		<view class="notice">-->
+<!--			<view class="title">功能模块</view>-->
+<!--			<u-grid :col="4" :border="false" @click="onGrid" >-->
+<!--				<u-grid-item v-for="(item, index) in regionList" :index="index" :key="index">-->
+<!--					<u-icon class="u-p-b-15" :name="item.icon" custom-prefix="custom-icon" :size="46" :color="item.color"></u-icon>-->
+<!--					<text class="grid-text">{{ item.name }}</text>-->
+<!--				</u-grid-item>-->
+<!--			</u-grid>-->
+<!--		</view>-->
 		<!-- 工具项 -->
 		<view class="region u-m-t-35">
 			<view class="title">其他功能</view>
