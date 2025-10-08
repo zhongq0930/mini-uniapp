@@ -66,10 +66,10 @@
 <!--								<u-input class="u-flex-1" :clearable="false" placeholder="请输入价格" v-model="item.price" @input="inputChang" :border="border" />-->
 <!--							</view>-->
 <!--						</view>-->
-						<view class="brief u-flex">
-							<view class="">备注：</view>
-							<u-input class="u-flex-1" v-model="item.remarks" :border="border" />
-						</view>
+<!--						<view class="brief u-flex">-->
+<!--							<view class="">备注：</view>-->
+<!--							<u-input class="u-flex-1" v-model="item.remarks" :border="border" />-->
+<!--						</view>-->
 						<!-- 删除按钮 -->
 						<view class="close" @click="removeProduct(index)">
 							<u-icon name="close"  color="#909399" size="30"></u-icon>
@@ -1252,9 +1252,9 @@
 										icon: 'success',
 										duration: 2000
 									})
-									setTimeout(() => {
-										uni.navigateBack();
-									}, 1000);
+									// setTimeout(() => {
+									// 	uni.navigateBack();
+									// }, 1000);
 								}
 							})
 						} else {
@@ -1267,9 +1267,9 @@
 										icon: 'success',
 										duration: 2000
 									})
-									setTimeout(() => {
-										uni.navigateBack();
-									}, 1000);
+									// setTimeout(() => {
+									// 	uni.navigateBack();
+									// }, 1000);
 								}
 							})
 						}
