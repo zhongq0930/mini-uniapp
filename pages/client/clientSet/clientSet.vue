@@ -23,9 +23,9 @@
 <!--				<u-form-item :label-position="labelPosition" label="客户来源:" label-width="160" >-->
 <!--					<u-input type="select" :border="true" :select-open="sourceShow" v-model="sourceName" placeholder="选择来源" @click="sourceShow = true" />-->
 <!--				</u-form-item>-->
-				<u-form-item :label-position="labelPosition" label="客户标签:" label-width="160" >
-					<u-input type="select" :border="true" :select-open="tagsShow" v-model="form.tags" placeholder="添加标签" @click="tagsShow = true" />
-				</u-form-item>
+<!--				<u-form-item :label-position="labelPosition" label="客户标签:" label-width="160" >-->
+<!--					<u-input type="select" :border="true" :select-open="tagsShow" v-model="form.tags" placeholder="添加标签" @click="tagsShow = true" />-->
+<!--				</u-form-item>-->
 				<u-form-item :label-position="labelPosition" label="地址:" required label-width="160" >
 					<u-input type="select" :border="true" :select-open="addressShow" v-model="addressName" placeholder="请选择地址" @click="addressShow = true" />
 				</u-form-item>

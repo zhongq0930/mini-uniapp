@@ -8,7 +8,7 @@
       </view>
     </view>
     <view class="item">
-      <view class="title">￥{{ item.money }}</view>
+      <view class="title">{{ moneyMsg }}</view>
       <view class="right u-line-1">{{ item.customer && item.customer.name ? item.customer.name : '' }}</view>
     </view>
     <view class="bottom">
@@ -67,6 +67,9 @@ export default {
         default:
           return '未知状态'
       }
+    },
+    moneyMsg: function() {
+      return '提报 ' + Math.round(this.item.money,0) + ' / 激活 ' + Math.round(this.item.activate_money,0)
     }
   },
   methods: {

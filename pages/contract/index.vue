@@ -38,7 +38,7 @@
 				<u-form-item required label="审批人:" label-width="160" >
 					<u-input type="select" :disabled="flowConfig.config != 0" disabledColor="#f5f7fa"  :border="border" :select-open="adminShow" v-model="adminName" placeholder="请选择审批人" @click="type == 'add' ? (flowConfig.config == 0 ? adminShow = true : '' ) : adminShow = true " />
 				</u-form-item>
-				<u-form-item label="备注 :"  label-width="160">
+				<u-form-item required label="备注 :"  label-width="160">
 					<u-input  type="textarea" @blur="textareaBlur" :value="form.remark"  :border="border" />
 				</u-form-item>
 				<!-- 自定义字段组件 -->

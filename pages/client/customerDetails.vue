@@ -9,7 +9,7 @@
 				<view class="left u-flex-1">
 					<view class="store">{{customer.name}}</view>
 				</view>
-				<view :style="{color: customer.deal_status == 1 ? '#19be6b' :vuex_theme.color}">{{customer.deal_status | changeStatus}}<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon>
+				<view :style="{color: customer.follow_status == 4 ? '#19be6b' :vuex_theme.color}">{{customer.follow_status | changeStatus}}<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon>
 				</view>
 			</view>
 			<!-- 标签 -->
@@ -419,17 +419,23 @@
 		},
 		filters: {
 			changeStatus(val){
-				switch (val) {
-					case 0:
-						return '未成交'
-						break;
-					case 1:
-						return '已成交'
-						break;
-					default:
-						return '--'
-						break;
-				}
+        switch (val) {
+          case "1":
+            return '无意向未见KP'
+            break;
+          case "2":
+            return '无意向见到KP'
+            break;
+          case "3":
+            return '有意向见到KP'
+            break;
+          case "4":
+            return '成交'
+            break;
+          default:
+            return '--'
+            break;
+        }
 			},
 			sexType(val){
 				switch (val) {

@@ -68,6 +68,7 @@ businessDel = 'facrm.business.index/del',//商机列表删除
 businessContacts = 'facrm.business.contacts/index',//联系人列表[商机]
 contactsCorrelation = 'facrm.business.contacts/correlation',// 关联联系人
 businessContactsDel = 'facrm.business.contacts/del',// 删除关联联系人
+    businessAudit = 'facrm.business.index/audit',// 商机审核接口
 contactsList = 'facrm.customer.contacts/index',// 联系人列表
 contactsAdd = 'facrm.customer.contacts/add',// 添加联系人
 contactsEdit = 'facrm.customer.contacts/edit',// 修改联系人.get获取 post修改
@@ -246,6 +247,7 @@ const install = (Vue, vm) => {
 	getBusinessContacts = (params = {}) => vm.$u.get(businessContacts, params),
 	onContactsCorrelation = (params = {}) => vm.$u.post(contactsCorrelation, params),
 	onBusinessContactsDel = (params = {}) => vm.$u.post(businessContactsDel, params),
+        onBusinessAudit = (params = {}) => vm.$u.post(businessAudit, params),
 	getContactsList = (params = {}) => vm.$u.get(contactsList, params),
 	onContactsAdd = (params = {}) => vm.$u.post(contactsAdd, params),
 	getContactsEdit = (params = {}) => vm.$u.get(contactsEdit, params),
@@ -423,7 +425,8 @@ const install = (Vue, vm) => {
 		getBusinessContacts,
 		onContactsCorrelation,
 		onBusinessContactsDel,
-		getContactsList,
+        onBusinessAudit,
+        getContactsList,
 		onContactsAdd,
 		getContactsEdit,
 		onContactsEdit,

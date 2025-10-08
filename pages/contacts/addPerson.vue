@@ -11,21 +11,21 @@
 				<u-form-item :label-position="labelPosition" label="联系手机:" label-width="160" prop="mobile">
 					<u-input v-model="form.mobile" type="number" :border="true" />
 				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="联系电话:" label-width="160" >
-					<u-input v-model="form.telephone"  type="number" :border="true" />
-				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="邮箱:" label-width="160" >
-					<u-input v-model="form.email" :border="true" />
-				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="微信:" label-width="160" >
-					<u-input v-model="form.wechat" :border="true" />
-				</u-form-item>
+<!--				<u-form-item :label-position="labelPosition" label="联系电话:" label-width="160" >-->
+<!--					<u-input v-model="form.telephone"  type="number" :border="true" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item :label-position="labelPosition" label="邮箱:" label-width="160" >-->
+<!--					<u-input v-model="form.email" :border="true" />-->
+<!--				</u-form-item>-->
+<!--				<u-form-item :label-position="labelPosition" label="微信:" label-width="160" >-->
+<!--					<u-input v-model="form.wechat" :border="true" />-->
+<!--				</u-form-item>-->
 				<u-form-item :label-position="labelPosition" label="职务:" label-width="160" >
 					<u-input v-model="form.post" :border="true" />
 				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="生日:" label-width="160" >
-					<u-input type="select" :border="true" :select-open="dateShow" v-model="form.birthday" placeholder="选择生日" @click="dateShow = true" />
-				</u-form-item>
+<!--				<u-form-item :label-position="labelPosition" label="生日:" label-width="160" >-->
+<!--					<u-input type="select" :border="true" :select-open="dateShow" v-model="form.birthday" placeholder="选择生日" @click="dateShow = true" />-->
+<!--				</u-form-item>-->
 				<u-form-item :label-position="labelPosition" label="性别:" label-width="160" >
 					<u-radio-group v-model="form.sex" >
 						<u-radio v-for="(item, index) in sexList"  :key="index"  :name="item.name">
@@ -40,9 +40,9 @@
 						</u-radio>
 					</u-radio-group>
 				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="地址:" label-width="160" prop="total_num">
-					<u-input class="u-flex-1 u-m-r-15" :border="true" v-model="form.detail_address" placeholder="请填写地址" />
-				</u-form-item>
+<!--				<u-form-item :label-position="labelPosition" label="地址:" label-width="160" prop="total_num">-->
+<!--					<u-input class="u-flex-1 u-m-r-15" :border="true" v-model="form.detail_address" placeholder="请填写地址" />-->
+<!--				</u-form-item>-->
 				<u-form-item :label-position="labelPosition" label="下次联系时间 :"  label-width="160" prop="sort">
 					<u-input type="select" :border="true" :select-open="nextTimeShow" v-model="form.next_time" placeholder="选择下次联系时间" @click="nextTimeShow = true" />
 				</u-form-item>
