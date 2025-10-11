@@ -56,7 +56,7 @@ export default {
         case 2:
           return '已驳回'
         case 3:
-          return '已驳回'
+          return '待安装'
         case 4:
           return '安装中'
         case 5:
@@ -106,14 +106,14 @@ export default {
       // 如果可以发起审核，则请求接口
       that.$u.api.onBusinessAudit({
         id: that.item.id
-      }).then(function(res) {
+      }).then(res => {
         if (res.code == 1) {
           uni.showToast({
             title: '发起审核成功',
             icon: 'success'
           });
-          // 刷新数据
-          that.item.status = 1;
+
+          this.item.status = 1;
         } else {
           uni.showToast({
             title: res.msg || '发起审核失败',
@@ -127,11 +127,66 @@ export default {
         });
       });
 
+      // that.$u.api.onBusinessAudit({
+      //   id: that.item.id
+      // }).then(function(res) {
+      //   if (res.code == 1) {
+      //     uni.showToast({
+      //       title: '发起审核成功',
+      //       icon: 'success'
+      //     });
+      //   } else {
+      //     uni.showToast({
+      //       title: res.msg || '发起审核失败',
+      //       icon: 'none'
+      //     });
+      //   }
+      // }).catch(function(err) {
+      //   uni.showToast({
+      //     title: '请求失败',
+      //     icon: 'none'
+      //   });
+      // });
+
       // if (this.item && this.item.id) {
       //   this.$u.route('pages/business/followUp',{
       //     id: this.item.id
       //   });
       // }
+    },
+
+    onInstallClick: function() {
+      if (this.item.status !== 3) {
+        // 如果status不等于3，则提示当前状态不可发起安装
+        uni.showToast({
+          title: '当前状态不可发起安装',
+          icon: 'none'
+        });
+        return;
+      }
+
+      const that = this
+      // 如果可以发起审核，则请求接口
+      that.$u.api.onBusinessInstall({
+        id: that.item.id
+      }).then(function(res) {
+        if (res.code == 1) {
+          uni.showToast({
+            title: '提报安装成功',
+            icon: 'success'
+          });
+        } else {
+          uni.showToast({
+            title: res.msg || '提报安装失败',
+            icon: 'none'
+          });
+        }
+      }).catch(function(err) {
+        uni.showToast({
+          title: '请求失败',
+          icon: 'none'
+        });
+      });
     },
 
     // 获取状态文本

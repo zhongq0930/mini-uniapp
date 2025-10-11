@@ -263,6 +263,17 @@
 			>
 				<fa-upload-image v-model="forms[item.name]" imgType="many" :file-list="item.value"></fa-upload-image>
 			</u-form-item>
+      <!-- 单视频 -->
+      <u-form-item
+          :label-position="labelPosition"
+          label-width="160"
+          :prop="item.name"
+          :required="item.idRequired"
+          :label="item.title + ':'"
+          v-if="item.type == 'video'"
+      >
+        <upload-video v-model="forms[item.name]" :file-list="item.value"></upload-video>
+      </u-form-item>
 			<!-- 单文件 -->
 			<u-form-item
 				:label-position="labelPosition"
