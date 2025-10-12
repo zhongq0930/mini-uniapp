@@ -271,8 +271,10 @@ export default {
       // 获取所有成功上传的文件URL
       const urls = this.files
           .filter(file => file.status === 'success')
-          .map(file => file.url || (file.response?.data?.fullurl || file.response?.url))
-          .filter(url => url)
+          .map(file => file.response?.data?.fullurl)
+          .filter(url => url) // 过滤掉为空的fullurl
+
+      console.log(this.files)
 
       // 用逗号连接多个URL
       return urls.join(',')
