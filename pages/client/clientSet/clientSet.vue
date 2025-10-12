@@ -142,8 +142,8 @@
 				rules: {},
         covers: [{
           id:0,
-          latitude: '',
-          longitude: '',
+          latitude: '29.570658',
+          longitude: '106.497212',
           width: 35,
           height: 35,
           iconPath: '../../../static/icon.png'
