@@ -120,7 +120,7 @@ export default {
     // 上传类型（image/video）
     uploadType: {
       type: String,
-      default: 'image',
+      default: 'video',
       validator: (value) => {
         return ['image', 'video'].indexOf(value) !== -1
       }
@@ -825,7 +825,7 @@ $u-success-color: #4cd964;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 10;
+    z-index: 20;
   }
 
   &__video-progress {
