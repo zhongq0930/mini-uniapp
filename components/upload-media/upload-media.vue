@@ -432,20 +432,10 @@ export default {
 
     // 删除媒体 - 不从OSS删除
     removeMedia(index) {
-      // 弹出确认对话框
-      this.$u.dialog.confirm({
-        title: '删除确认',
-        content: this.uploadType === 'video' ? '删除后视频将会永久删除，是否确认删除？' : '删除后图片将会永久删除，是否确认删除？',
-        confirmText: '确认删除',
-        cancelText: '取消'
-      }).then(() => {
-        const removedFile = this.files[index]
-        this.files.splice(index, 1)
-        this.$emit('change', this.files)
-        this.$emit('remove', removedFile)
-      }).catch(() => {
-        // 取消删除
-      })
+      const removedFile = this.files[index]
+      this.files.splice(index, 1)
+      this.$emit('change', this.files)
+      this.$emit('remove', removedFile)
     },
 
     // 生成唯一ID
