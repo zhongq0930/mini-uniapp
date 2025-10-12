@@ -75,7 +75,7 @@ export default {
     sourceType: {
       type: Array,
       default() {
-        return ['album', 'camera']
+        return ['camera']
       }
     },
     // 上传按钮文本
