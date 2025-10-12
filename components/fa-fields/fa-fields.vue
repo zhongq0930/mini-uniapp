@@ -250,7 +250,7 @@
 				:label="item.title + ':'"
 				v-if="item.type == 'image'"
 			>
-				<fa-upload-image v-model="forms[item.name]" :file-list="item.value"></fa-upload-image>
+				<upload-media v-model="forms[item.name]"></upload-media>
 			</u-form-item>
 			<!-- 多图 -->
 			<u-form-item
@@ -261,7 +261,7 @@
 				:label="item.title + ':'"
 				v-if="item.type == 'images'"
 			>
-				<fa-upload-image v-model="forms[item.name]" imgType="many" :file-list="item.value"></fa-upload-image>
+				<upload-media v-model="forms[item.name]" :limit="item.maximum"></upload-media>
 			</u-form-item>
       <!-- 单视频 -->
       <u-form-item
@@ -272,7 +272,18 @@
           :label="item.title + ':'"
           v-if="item.type == 'video'"
       >
-        <upload-media v-model="forms[item.name]" :file-list="item.value" @input="handleMediaInput($event, item.name)"></upload-media>
+        <upload-media v-model="forms[item.name]" uploadType="video" @input="handleMediaInput($event, item.name)"></upload-media>
+      </u-form-item>
+      <!-- 单视频 -->
+      <u-form-item
+          :label-position="labelPosition"
+          label-width="160"
+          :prop="item.name"
+          :required="item.idRequired"
+          :label="item.title + ':'"
+          v-if="item.type == 'videos'"
+      >
+        <upload-media v-model="forms[item.name]" :limit="item.maximum" uploadType="video" @input="handleMediaInput($event, item.name)"></upload-media>
       </u-form-item>
 			<!-- 单文件 -->
 			<u-form-item

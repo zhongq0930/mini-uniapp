@@ -110,7 +110,7 @@ export default {
     // 最大上传数量 - 默认为9
     limit: {
       type: Number,
-      default: 9
+      default: 1
     },
     // 视频最大时长（秒）
     maxDuration: {
@@ -120,7 +120,7 @@ export default {
     // 上传类型（image/video）
     uploadType: {
       type: String,
-      default: 'video',
+      default: 'image',
       validator: (value) => {
         return ['image', 'video'].indexOf(value) !== -1
       }
@@ -614,7 +614,7 @@ $u-success-color: #4cd964;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: 10rpx; // 使用gap属性设置统一的间距
+    gap: 20rpx; // 使用gap属性设置统一的间距
   }
 
   // 图片上传时的媒体项样式
@@ -770,13 +770,13 @@ $u-success-color: #4cd964;
   // 视频上传时的样式
   &__video-list {
     width: 100%;
-    margin-bottom: 10rpx;
+    //margin-bottom: 10rpx;
   }
 
   &__video-item {
     position: relative;
     width: 100%;
-    margin-bottom: 10rpx;
+    //margin-bottom: 10rpx;
     background-color: #fff;
     border-radius: 8rpx;
     overflow: hidden;
@@ -784,8 +784,8 @@ $u-success-color: #4cd964;
   }
 
   &__video-preview {
-    width: 450rpx;
-    height: 450rpx;
+    width: 550rpx;
+    height: 374rpx;
     position: relative;
     overflow: hidden;
 
