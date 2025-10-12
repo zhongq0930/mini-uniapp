@@ -100,8 +100,12 @@
 </template>
 
 <script>
+import Emitter from '@/uview-ui/libs/util/emitter.js';
+import { baseUrl, api_v1 } from '@/common/config.js'
+
 export default {
   name: 'upload-media',
+  mixins: [Emitter],
   props: {
     // 最大上传数量 - 默认为9
     limit: {
@@ -174,6 +178,11 @@ export default {
       default() {
         return []
       }
+    },
+    // 添加value属性用于v-model绑定
+    value: {
+      type: String,
+      default: ''
     }
   },
   data() {
@@ -181,7 +190,24 @@ export default {
       // 已上传文件列表
       files: [],
       // 是否正在上传
-      isUploading: false
+      isUploading: false,
+      // 上传header
+      header: {
+        token: '',
+        uid: 0
+      }
+    }
+  },
+  created() {
+    // 设置上传header
+    this.header = {
+      token: this.vuex_token || '',
+      uid: this.vuex_user?.id || 0
+    };
+
+    // 如果没有设置上传地址，使用默认地址
+    if (!this.uploadUrl) {
+      this.uploadUrl = baseUrl + api_v1 + '/facrm.common/upload'
     }
   },
   watch: {
@@ -207,13 +233,64 @@ export default {
             isInitial: true, // 标记为初始文件
             progress: 100
           }))
+
+          // 更新v-model值
+          this.updateFormValue()
         }
       },
       immediate: true,
       deep: true
+    },
+    // 监听value变化，实现v-model双向绑定
+    value: {
+      handler(newVal) {
+        if (newVal && newVal !== this.getValue()) {
+          // 如果value不为空，且与当前值不同，则更新文件列表
+          const urls = typeof newVal === 'string' ? newVal.split(',') : [newVal]
+          this.files = urls.map(url => ({
+            id: this.generateId(),
+            url: url,
+            name: url.split('/').pop(),
+            type: this.uploadType,
+            status: 'success',
+            progress: 100,
+            isInitial: true
+          }))
+        }
+      },
+      immediate: true
     }
   },
   methods: {
+    // 获取当前值用于v-model
+    getValue() {
+      if (this.files.length === 0) {
+        return ''
+      }
+
+      // 获取所有成功上传的文件URL
+      const urls = this.files
+          .filter(file => file.status === 'success')
+          .map(file => file.url || (file.response?.data?.fullurl || file.response?.url))
+          .filter(url => url)
+
+      // 用逗号连接多个URL
+      return urls.join(',')
+    },
+
+    // 更新表单值
+    updateFormValue() {
+      const value = this.getValue()
+
+      this.$emit('input', value);
+      console.log('Emitted input event with value:', value);
+
+      // 触发表单模糊事件，用于表单验证
+      setTimeout(() => {
+        this.dispatch('u-form-item', 'on-form-blur', value);
+      }, 50);
+    },
+
     // 选择媒体
     chooseMedia() {
       if (this.isUploading) {
@@ -253,8 +330,8 @@ export default {
 
           that.$emit('change', that.files)
 
-          // 如果设置了上传地址和自动上传，则自动上传
-          if (that.uploadUrl && that.autoUpload) {
+          // 如果设置了自动上传，则自动上传
+          if (that.autoUpload) {
             that.uploadAllFiles()
           }
         },
@@ -293,8 +370,8 @@ export default {
           that.files.push(videoFile)
           that.$emit('change', that.files)
 
-          // 如果设置了上传地址和自动上传，则自动上传
-          if (that.uploadUrl && that.autoUpload) {
+          // 如果设置了自动上传，则自动上传
+          if (that.autoUpload) {
             that.uploadFile(videoFile, that.files.length - 1)
           }
         },
@@ -326,6 +403,7 @@ export default {
           url: that.uploadUrl,
           filePath: file.url,
           name: 'file',
+          header: that.header,
           formData: {
             ...that.uploadParams,
             fileName: file.name,
@@ -340,6 +418,8 @@ export default {
 
               // 触发上传成功事件
               that.$emit('success', data, file)
+              // 更新表单值
+              that.updateFormValue()
             } catch (e) {
               that.handleUploadError(index, '上传成功但解析返回数据失败')
             }
@@ -389,6 +469,7 @@ export default {
         url: host || `https://${bucket}.${region}.aliyuncs.com`,
         filePath: file.url,
         name: 'file',
+        header: that.header,
         formData: formData,
         success(res) {
           if (res.statusCode === 200) {
@@ -400,6 +481,8 @@ export default {
 
             // 触发上传成功事件
             that.$emit('success', { url: ossUrl, fileName: fileName }, file)
+            // 更新表单值
+            that.updateFormValue()
           } else {
             that.handleUploadError(index, 'OSS上传失败')
           }
@@ -430,12 +513,27 @@ export default {
       this.$u.toast(message)
     },
 
-    // 删除媒体 - 不从OSS删除
+    // 删除媒体 - 使用uni.showModal代替uView的对话框
     removeMedia(index) {
-      const removedFile = this.files[index]
-      this.files.splice(index, 1)
-      this.$emit('change', this.files)
-      this.$emit('remove', removedFile)
+      const that = this
+
+      uni.showModal({
+        title: '确认删除',
+        content: '确定要删除这个媒体文件吗？',
+        success(res) {
+          if (res.confirm) {
+            const removedFile = that.files[index]
+            that.files.splice(index, 1)
+            that.$emit('change', that.files)
+            that.$emit('remove', removedFile)
+            // 更新表单值
+            that.updateFormValue()
+          }
+        },
+        fail(err) {
+          console.error('删除确认框失败:', err)
+        }
+      })
     },
 
     // 生成唯一ID
@@ -447,6 +545,8 @@ export default {
     clearFiles() {
       this.files = []
       this.$emit('change', this.files)
+      // 更新表单值
+      this.updateFormValue()
     },
 
     // 获取文件列表（供外部调用）

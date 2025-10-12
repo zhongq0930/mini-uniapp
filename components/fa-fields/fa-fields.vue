@@ -272,7 +272,7 @@
           :label="item.title + ':'"
           v-if="item.type == 'video'"
       >
-        <upload-video v-model="forms[item.name]" :file-list="item.value"></upload-video>
+        <upload-media v-model="forms[item.name]" :file-list="item.value" @input="handleMediaInput($event, item.name)"></upload-media>
       </u-form-item>
 			<!-- 单文件 -->
 			<u-form-item
@@ -393,6 +393,13 @@ export default {
 		this.fieldsList = this.fields
 	},
 	methods: {
+    handleMediaInput(value, fieldName) {
+      console.log(value,'value')
+      console.log(fieldName,'fieldName')
+
+      this.$set(this.forms, fieldName, value);
+    },
+
 		//聚焦时触发 获取 textarea 当前字段名称
 		textareaFocus(val){
 			this.textareaName = val
