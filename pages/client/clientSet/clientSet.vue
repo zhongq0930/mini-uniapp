@@ -20,17 +20,21 @@
 				<u-form-item :label-position="labelPosition" label="客户行业:" required label-width="160" >
 					<u-input type="select" :border="true" :select-open="industryShow" v-model="industryName" placeholder="选择行业" @click="industryShow = true" />
 				</u-form-item>
-<!--				<u-form-item :label-position="labelPosition" label="客户来源:" label-width="160" >-->
-<!--					<u-input type="select" :border="true" :select-open="sourceShow" v-model="sourceName" placeholder="选择来源" @click="sourceShow = true" />-->
-<!--				</u-form-item>-->
-<!--				<u-form-item :label-position="labelPosition" label="客户标签:" label-width="160" >-->
-<!--					<u-input type="select" :border="true" :select-open="tagsShow" v-model="form.tags" placeholder="添加标签" @click="tagsShow = true" />-->
-<!--				</u-form-item>-->
-				<u-form-item :label-position="labelPosition" label="地址:" required label-width="160" >
-					<u-input type="select" :border="true" :select-open="addressShow" v-model="addressName" placeholder="请选择地址" @click="addressShow = true" />
-				</u-form-item>
-				<u-form-item :label-position="labelPosition" label="详细地址:" required label-width="160" >
-					<u-input v-model="form.detail_address" type="textarea"  :border="true" />
+<!--        <u-form-item :label-position="labelPosition" label="省市区:" required label-width="160" >-->
+<!--          <u-input type="select" :border="true" :select-open="addressShow" v-model="addressName" placeholder="请选择地址" @click="addressShow = true" />-->
+<!--        </u-form-item>-->
+        <u-form-item :label-position="labelPosition" label="客户地址:" required label-width="160" >
+          <u-cell-item
+              :title="location.name || '点击选择地址'"
+              :label="location.address"
+              is-link
+              @click="chooseLocation"
+              :border-bottom="false"
+              style="width: 550rpx;"
+          ></u-cell-item>
+        </u-form-item>
+				<u-form-item :label-position="labelPosition" label="门牌号:" required label-width="160" >
+					<u-input v-model="location.detail" type="textarea"  :border="true" />
 				</u-form-item>
 <!--				<u-form-item :label-position="labelPosition" label="下次跟进 :"  label-width="160" v-if="type == 'add'">-->
 <!--					<u-input type="select" :border="true" :select-open="createTimeShow" v-model="form.next_time" placeholder="选择跟进时间" @click="createTimeShow = true" />-->
@@ -148,6 +152,13 @@
           height: 35,
           iconPath: '../../../static/icon.png'
         }],
+        location: {
+          name: '',
+          address: '',
+          detail:'',
+          latitude: '',
+          longitude: '',
+        }
 			};
 		},
     onShow(){
@@ -184,6 +195,33 @@
 			// this.$refs.uForm.setRules(this.rules)
 		},
 		methods: {
+      chooseLocation() {
+        const that = this;
+        uni.chooseLocation({
+          success: function(res) {
+            console.log('选择地址成功:', res);
+            // 赋值给location
+            that.location.name = res.name
+            that.location.address = res.address
+            that.location.latitude = res.latitude
+            that.location.longitude = res.longitude
+          },
+          fail: function(err) {
+            console.log('选择地址失败:', err);
+            if (err.errMsg.indexOf('auth deny') !== -1) {
+              uni.showModal({
+                title: '提示',
+                content: '需要您授权位置权限才能选择地址',
+                success: function(res) {
+                  if (res.confirm) {
+                    uni.openSetting();
+                  }
+                }
+              });
+            }
+          }
+        });
+      },
       getLocation(){
         console.log('获取经纬度')
         uni.showLoading({
@@ -360,6 +398,21 @@
               iconPath: '../../../static/icon.png'
             }]
 
+
+            if (this.customerData.detail_address && this.customerData.lat && this.customerData.lng) {
+              const customerData = this.customerData
+
+              const locations =  customerData.detail_address.split('.')
+              console.log(locations)
+              this.location = {
+                name: locations[1],
+                address: locations[0],
+                detail:locations[2],
+                latitude: customerData.lat,
+                longitude: customerData.lng,
+              }
+            }
+
 						//渲染自定义字段,默认字段
 						let custom_form = {
 							name: this.customer_id ? this.customerData.name : '',
@@ -488,6 +541,33 @@
 										item.value = [];
 									}
 								}
+                //单视频赋值
+                // if (item.type == 'video') {
+                //   if (item.value) {
+                //     item.value = [
+                //       {
+                //         url: getImgUrl(item.value)
+                //       }
+                //     ];
+                //   } else {
+                //     item.value = [];
+                //   }
+                // }
+                // //多视频赋值
+                // if (item.type == 'videos') {
+                //   if (item.value) {
+                //     let images = item.value.split(',');
+                //     let urls = [];
+                //     images.forEach(it => {
+                //       urls.push({
+                //         url: getImgUrl(it)
+                //       });
+                //     });
+                //     item.value = urls;
+                //   } else {
+                //     item.value = [];
+                //   }
+                // }
 								//单文件
 								if (item.type == 'file') {
 									item.value = item.value ? [item.value] : [];
@@ -561,6 +641,7 @@
 			// 修确认提交
 			submit() {
         const form = this.form
+        const location = this.location
 
         if (form.name === '') {
           uni.showToast({
@@ -582,9 +663,9 @@
           return
         }
 
-        if (form.province === '' || form.city === '' || form.district === '') {
+        if (location.name === '') {
           uni.showToast({
-            title: '请选择地址',
+            title: '请选择客户地址',
             icon: 'none',
             duration: 2000
           })
@@ -592,15 +673,18 @@
           return
         }
 
-        if (form.detail_address === '') {
+        if (location.detail === '') {
           uni.showToast({
-            title: '请输入详细地址',
+            title: '请输入门牌号',
             icon: 'none',
             duration: 2000
           })
 
           return
         }
+
+        //手动合并地址
+        form.detail_address = location.address + '.' + location.name + '.' + location.detail
 
         if (form.follow_status === '') {
           uni.showToast({
@@ -670,6 +754,11 @@
 </script>
 
 <style lang="scss">
+.u-form-item {
+  .u-cell {
+    padding: 0 10px !important;
+  }
+}
 .u-field {
   padding: 0 !important;
 }
