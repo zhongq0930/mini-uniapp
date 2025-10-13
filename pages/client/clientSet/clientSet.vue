@@ -23,16 +23,18 @@
 <!--        <u-form-item :label-position="labelPosition" label="省市区:" required label-width="160" >-->
 <!--          <u-input type="select" :border="true" :select-open="addressShow" v-model="addressName" placeholder="请选择地址" @click="addressShow = true" />-->
 <!--        </u-form-item>-->
-        <u-form-item :label-position="labelPosition" label="客户地址:" required label-width="160" >
-          <u-cell-item
-              :title="location.name || '点击选择地址'"
-              :label="location.address"
-              is-link
-              @click="chooseLocation"
-              :border-bottom="false"
-              style="width: 550rpx;"
-          ></u-cell-item>
-        </u-form-item>
+        <view class="chooseLocation">
+          <u-form-item :label-position="labelPosition" label="客户地址:" required label-width="160" >
+            <u-cell-item
+                :title="location.name || '点击选择地址'"
+                :label="location.address"
+                is-link
+                @click="chooseLocation"
+                :border-bottom="false"
+                style="width: 550rpx;"
+            ></u-cell-item>
+          </u-form-item>
+        </view>
 				<u-form-item :label-position="labelPosition" label="门牌号:" required label-width="160" >
 					<u-input v-model="location.detail" type="textarea"  :border="true" />
 				</u-form-item>
@@ -45,10 +47,10 @@
 				<!-- 自定义字段组件 -->
 				<fa-fields :fields="fields" :form="form" v-model="form" :rules="rules" :labelPosition="labelPosition" :border="border"></fa-fields>
 
-        <view class="u-flex cif-title u-border-bottom">
-          <view class="u-flex-1 text">客户定位</view>
-        </view>
-        <map id="map" class="map" style="width: 100%; height: 600rpx;" scale="16" :show-location="false" :enable-scroll="false" :latitude="form.lat" :longitude="form.lng" :markers="covers"></map>
+<!--        <view class="u-flex cif-title u-border-bottom">-->
+<!--          <view class="u-flex-1 text">客户定位</view>-->
+<!--        </view>-->
+<!--        <map id="map" class="map" style="width: 100%; height: 600rpx;" scale="16" :show-location="false" :enable-scroll="false" :latitude="form.lat" :longitude="form.lng" :markers="covers"></map>-->
 			</u-form>
 			<!-- 底部浮动按钮 -->
 			<view class="bottom-btn u-border-top" >
@@ -164,11 +166,11 @@
     onShow(){
       //#ifdef MP-WEIXIN
       // 直接获取地址位置
-      this.handerChooseLocation()
+      // this.handerChooseLocation()
       //#endif
 
       //#ifdef H5
-      this.getLocation()
+      // this.getLocation()
       //#endif
     },
 		onLoad(e) {
@@ -754,16 +756,20 @@
 </script>
 
 <style lang="scss">
-.u-form-item {
-  .u-cell {
-    padding: 0 10px !important;
-  }
-}
 .u-field {
   padding: 0 !important;
 }
 .set-box {
-	padding: 0rpx 22rpx 250rpx;
+	padding: 0 22rpx 250rpx;
+
+  .chooseLocation {
+    .u-form-item {
+      .u-cell {
+        padding: 0 10px !important;
+      }
+    }
+  }
+
 	.cif-title {
 		//font-size: 30rpx;
 		//font-weight: 700;
