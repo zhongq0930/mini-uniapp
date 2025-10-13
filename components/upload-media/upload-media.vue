@@ -63,7 +63,7 @@
           <!-- 媒体预览 -->
           <view class="u-upload-media__preview">
             <!-- 图片预览 -->
-            <image :src="file.url" mode="aspectFill"></image>
+            <image :src="file.url" mode="aspectFill" @tap="previewImage(index)"></image>
           </view>
 
           <!-- 删除按钮 - 始终显示在右上角 -->
@@ -262,6 +262,28 @@ export default {
     }
   },
   methods: {
+    previewImage(index) {
+      const file = this.files[index];
+      if (file && file.status === 'success') {
+        const urls = this.files
+            .filter(f => f.status === 'success' && f.type === 'image')
+            .map(f => f.url);
+
+        const currentIndex = urls.findIndex(url => url === file.url);
+
+        uni.previewImage({
+          urls: urls,
+          current: urls[currentIndex],
+          success: function(res) {
+            console.log('预览图片成功:', res);
+          },
+          fail: function(err) {
+            console.error('预览图片失败:', err);
+          }
+        });
+      }
+    },
+
     // 获取当前值用于v-model
     getValue() {
       if (this.files.length === 0) {
