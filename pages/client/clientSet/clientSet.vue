@@ -17,13 +17,16 @@
 <!--				<u-form-item :label-position="labelPosition" label="客户等级:" label-width="160" >-->
 <!--					<u-input type="select" :border="true" :select-open="levelShow" v-model="levelName" placeholder="选择等级" @click="levelShow = true" />-->
 <!--				</u-form-item>-->
-				<u-form-item :label-position="labelPosition" label="客户行业:" required label-width="160" >
-					<u-input type="select" :border="true" :select-open="industryShow" v-model="industryName" placeholder="选择行业" @click="industryShow = true" />
-				</u-form-item>
+        <view class="form-item-cell">
+          <u-form-item :label-position="labelPosition" label="客户行业:" required label-width="160" >
+            <u-input type="select" :border="true" :select-open="industryShow" v-model="industryName" placeholder="选择行业" @click="industryShow = true" />
+            <u-select v-model="industryShow" :list="industryList" :default-value="customerData.industry" value-name="id" label-name="text" @confirm="confirmIndustry"></u-select>
+          </u-form-item>
+        </view>
 <!--        <u-form-item :label-position="labelPosition" label="省市区:" required label-width="160" >-->
 <!--          <u-input type="select" :border="true" :select-open="addressShow" v-model="addressName" placeholder="请选择地址" @click="addressShow = true" />-->
 <!--        </u-form-item>-->
-        <view class="chooseLocation">
+        <view class="form-item-cell">
           <u-form-item :label-position="labelPosition" label="客户地址:" required label-width="160" >
             <u-cell-item
                 :title="location.name || '点击选择地址'"
@@ -88,7 +91,7 @@
 		<!-- 选择客户等级 -->
 		<u-action-sheet :list="levelList" v-model="levelShow" @click="levelClick"></u-action-sheet>
 		<!-- 选择客户行业 -->
-		<u-action-sheet :list="industryList" v-model="industryShow" @click="industryClick"></u-action-sheet>
+<!--		<u-action-sheet :list="industryList" v-model="industryShow" @click="industryClick"></u-action-sheet>-->
 		<!-- 选择客户来源 -->
 		<u-action-sheet :list="sourceList" v-model="sourceShow" @click="sourceClick"></u-action-sheet>
 		<!-- 跟进时间选择 -->
@@ -197,6 +200,14 @@
 			// this.$refs.uForm.setRules(this.rules)
 		},
 		methods: {
+      confirmIndustry(e){
+        const industryResult = e.shift()
+
+        this.form.industry = industryResult.value
+        this.industryName = industryResult.label
+        this.industryShow = false
+      },
+
       chooseLocation() {
         const that = this;
         uni.chooseLocation({
@@ -762,12 +773,28 @@
 .set-box {
 	padding: 0 22rpx 250rpx;
 
-  .chooseLocation {
+  .form-item-cell {
     .u-form-item {
       .u-cell {
-        padding: 0 10px !important;
+        padding: 0 !important;
       }
     }
+  }
+
+  /* 新增：滚动列表样式 */
+  .scrollable-list {
+    max-height: 400rpx;  /* 固定最大高度，超出则滚动 */
+    overflow-y: auto;    /* 开启垂直滚动 */
+    padding: 0 20rpx;    /* 保持内边距一致 */
+  }
+
+  /* 优化滚动条样式（可选） */
+  .scrollable-list::-webkit-scrollbar {
+    width: 6rpx;
+  }
+  .scrollable-list::-webkit-scrollbar-thumb {
+    background: #eee;
+    border-radius: 3rpx;
   }
 
 	.cif-title {
