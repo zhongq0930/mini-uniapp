@@ -698,6 +698,8 @@
 
         //手动合并地址
         form.detail_address = location.address + '.' + location.name + '.' + location.detail
+        form.lng = location.longitude
+        form.lat = location.latitude
 
         if (form.follow_status === '') {
           uni.showToast({
