@@ -19,8 +19,8 @@
 									<view class="store u-line-1">{{items.name}}</view>
 									<!-- <u-icon name="arrow-right" color="rgb(203,203,203)" :size="26"></u-icon> -->
 								</view>
-								<view :style="{color:items.deal_status == 1 ? '#19be6b' : vuex_theme.color}">
-								{{items.deal_status | changeStatus}}
+								<view :style="{color:items.follow_status == 1 ? '#19be6b' : vuex_theme.color}">
+								{{items.follow_status | changeStatus}}
 								<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon></view>
 							</view>
 							<!-- 标签 -->
@@ -100,22 +100,25 @@
 					return '' 
 				}
 			},
-			changeStatus(val){
-				switch (val) {
-					case 0:
-						return '未成交'
-						break;
-					case 1:
-						return '已成交'
-						break;
-					case 2:
-						return '跟进中'
-						break;
-					default:
-						return '--'
-						break;
-				}
-			}
+			changeStatus(val) {
+        switch (val) {
+          case "1":
+            return '无意向未见KP'
+            break;
+          case "2":
+            return '无意向见到KP'
+            break;
+          case "3":
+            return '有意向见到KP'
+            break;
+          case "4":
+            return '成交'
+            break;
+          default:
+            return '--'
+            break;
+        }
+      }
 		},
 		onHide() {
 			console.log('隐藏')
