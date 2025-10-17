@@ -4,7 +4,7 @@
       <view class="store u-line-1">{{ item.name }}</view>
       <view class="status-text" :class="[5, 6].includes(item.status) ? 'succeed' : 'fail'">
         {{ getStatusText() }}
-        <u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon>
+        <u-icon name="arrow-right" :size="26"></u-icon>
       </view>
     </view>
     <view class="item">
@@ -40,10 +40,10 @@ export default {
       required: true,
       default: function() { return {}; }
     },
-    vuex_theme: {
-      type: Object,
-      default: function() { return {}; }
-    }
+    // vuex_theme: {
+    //   type: Object,
+    //   default: function() { return {}; }
+    // }
   },
   computed: {
     statusText: function() {

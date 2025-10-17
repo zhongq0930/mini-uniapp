@@ -8,13 +8,13 @@
 <!--				<u-form-item label="合同名称:" label-width="160" prop="name">-->
 <!--					<u-input disabled v-model="form.name" placeholder="暂无" :border="true" />-->
 <!--				</u-form-item>-->
-				<u-form-item label="选择客户:" label-width="160">
-					<u-input disabled  :border="true" placeholder="暂无" v-model="customerName"   />
-				</u-form-item>
-				<u-form-item label="选择商机:" label-width="160">
+        <u-form-item label="客户名称:" label-width="160">
+          <u-input disabled  :border="true" placeholder="暂无" v-model="customerName"   />
+        </u-form-item>
+				<u-form-item label="商机名称:" label-width="160">
 					<u-input disabled  :border="true" placeholder="暂无" v-model="businessName"   />
 				</u-form-item>
-				<u-form-item label="合同金额:" label-width="160" prop="money">
+				<u-form-item label="设备数量:" label-width="160" prop="money">
 					<u-input disabled v-model="form.money" placeholder="暂无" :border="true" />
 				</u-form-item>
 <!--				<u-form-item  label="下单时间:" label-width="160" >-->
@@ -29,6 +29,9 @@
 				<u-form-item label="客户签约人:" label-width="160" >
 					<u-input disabled  :border="true" placeholder="暂无" v-model="contactsName"  />
 				</u-form-item>
+        <u-form-item label="签约人电话:" label-width="160">
+          <u-input disabled  :border="true" placeholder="暂无" v-model="mobile"   />
+        </u-form-item>
 				<u-form-item label="业务员:" label-width="160">
 					<u-input disabled  :border="true" placeholder="暂无" v-model="companyName"  />
 				</u-form-item>
@@ -52,20 +55,21 @@
 				<block v-if="selectProduct.length > 0">
 					<view class="item" v-for="(item,index) in selectProduct" :key="index">
 						<view class="number u-flex">
-							<view class="u-flex-1">序号: {{index+1}}</view>
+<!--							<view class="u-flex-1">序号: {{index+1}}</view>-->
+              <view class="u-flex-1 name">{{item.name ? item.name : (item.info ? item.info.name : '')}}</view>
 							<u-number-box disabled :min="1" v-model="item.nums" @change="valChange"></u-number-box>
 						</view>
-						<view class="content u-flex">
-							<view class="u-flex-1 name">{{item.name ? item.name : (item.info ? item.info.name : '')}}</view>
-							<view class="price u-flex">
-								<view class="u-p-r-15" style="font-weight: 600;">￥</view>
-								<u-input class="u-flex-1" placeholder="暂无" disabled :clearable="false" v-model="item.price" :border="true" />
-							</view>
-						</view>
-						<view class="brief u-flex">
-							<view class="">备注：</view>
-							<u-input class="u-flex-1" placeholder="暂无" disabled v-model="item.remarks" :border="true" />
-						</view>
+<!--						<view class="content u-flex">-->
+<!--							<view class="u-flex-1 name">{{item.name ? item.name : (item.info ? item.info.name : '')}}</view>-->
+<!--							<view class="price u-flex">-->
+<!--								<view class="u-p-r-15" style="font-weight: 600;">￥</view>-->
+<!--								<u-input class="u-flex-1" placeholder="暂无" disabled :clearable="false" v-model="item.price" :border="true" />-->
+<!--							</view>-->
+<!--						</view>-->
+<!--						<view class="brief u-flex">-->
+<!--							<view class="">备注：</view>-->
+<!--							<u-input class="u-flex-1" placeholder="暂无" disabled v-model="item.remarks" :border="true" />-->
+<!--						</view>-->
 						<!-- 删除按钮 -->
 						<!-- <view class="close" @click="removeProduct(index)">
 							<u-icon name="close"  color="#909399" size="30"></u-icon>
@@ -202,6 +206,7 @@
 				customerName: '',
 				businessName: '',
 				contactsName: '',
+        mobile: '',
 				adminName: '',
 				nextAdminName: '',
 				companyName: '',
@@ -359,6 +364,8 @@
 				this.form.order_time = this.$u.timeFormat( data.order_time, 'yyyy-mm-dd hh:MM')
 				this.form.start_time = this.$u.timeFormat( data.start_time, 'yyyy-mm-dd hh:MM') 
 				this.form.end_time = this.$u.timeFormat( data.end_time, 'yyyy-mm-dd hh:MM')
+        this.form.money = Math.round(data.money)
+
 				data.product.forEach((item,index) => {
 					 item.price=item.sales_price;//历史性问题才这样处理的
 				})
@@ -447,6 +454,7 @@
 					}).then(res => {
 						if(res.code == 1 ) {
 							this.contactsName = res.data.rows[0].name
+							this.mobile = res.data.rows[0].mobile
 						}
 					})
 				}

@@ -8,18 +8,18 @@
 <!--				<u-form-item required label="合同编号:" label-width="160" prop="number">-->
 <!--					<u-input v-model="form.number" :border="border" placeholder="请填写合同编号" />-->
 <!--				</u-form-item>-->
-<!--				<u-form-item required label="合同名称:" label-width="160" prop="name">-->
-<!--					<u-input v-model="form.name" :border="border" />-->
-<!--				</u-form-item>-->
-				<u-form-item required label="选择客户:" label-width="160">
-					<u-input type="select" :border="border" :select-open="selectShow" v-model="customerName" disabledColor="#f5f7fa" :disabled="type == 'edit'" placeholder="选择客户" @click="type == 'add' ? selectShow = true : ''" />
+        <u-form-item required label="选择客户:" label-width="160">
+          <u-input type="select" :border="border" :select-open="selectShow" v-model="customerName" disabledColor="#f5f7fa" :disabled="type == 'edit'" placeholder="选择客户" @click="type == 'add' ? selectShow = true : ''" />
+        </u-form-item>
+				<u-form-item required label="商机名称:" label-width="160" prop="name">
+					<u-input v-model="form.name" :border="border" />
 				</u-form-item>
 <!--				<u-form-item required label="选择商机:" label-width="160">-->
 <!--					<u-input type="select" :border="border" :select-open="businessShow" v-model="businessName" disabledColor="#f5f7fa" :disabled="type == 'edit'" placeholder="请选商机" @click="type == 'add' ? businessShow = true : ''" />-->
 <!--				</u-form-item>-->
-				<u-form-item required label="设备总数:" label-width="160" prop="money">
-					<u-input v-model="form.money" disabled type="number" :border="border" />
-				</u-form-item>
+<!--				<u-form-item required label="设备总数:" label-width="160" prop="money">-->
+<!--					<u-input v-model="form.money" disabled type="number" :border="border" />-->
+<!--				</u-form-item>-->
 <!--				<u-form-item  label="下单时间:" label-width="160" >-->
 <!--					<u-input type="select" :border="border" :select-open="timeShow && timeText == 'order_time' " v-model="form.order_time" placeholder="选择下单时间" @click="selectTimeShow('order_time')" />-->
 <!--				</u-form-item>-->
@@ -88,7 +88,8 @@
 <!--				<u-input class="u-flex-1" type="digit" v-model="form.total_price" :border="border" />-->
 <!--			</view>-->
 			<view class="u-m-t-40" style="text-align: center;">
-				<u-button class="u-m-l-15" type="success"  @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true">确定提交</u-button>
+<!--				<u-button class="u-m-l-15" type="success"  @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true">确定提交</u-button>-->
+        <u-button class="u-m-l-15" type="success" @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true" :disabled="isSubmitting">{{ isSubmitting ? '提交中...' : '确定提交' }}</u-button>
 			</view>
 		</view>
 		<!-- 跟进时间选择 -->
@@ -355,7 +356,8 @@
 				rules: {},
 				flowConfig: {
 					config: 0
-				}
+				},
+        isSubmitting: false,
 			};
 		},
 		onLoad(e) {
@@ -422,7 +424,6 @@
 				this.$u.api.getBaseConfig().then((res) => {
 					if(res.code == 1){
 						this.form.number = res.data.cprefix ? this.prefiex(res.data.cprefix) :  this.$u.timeFormat('','yyyymmddhhMMss')
-            this.form.name = this.form.number
             this.form.money = '0'
             this.form.end_time = '2099-12-31 23:59'
 					}
@@ -701,6 +702,7 @@
 						this.showForm = true;
 						if(this.type == "add") {
 							// 设置默认数据
+              this.form.name = this.customerName
 							this.form.start_time = this.$u.timeFormat(new Date(), 'yyyy-mm-dd hh:MM')
 							this.form.order_time = this.$u.timeFormat(new Date(), 'yyyy-mm-dd hh:MM')
 							this.form.end_time = get_date(3) + ' ' +  this.$u.timeFormat(new Date(), 'hh:MM')
@@ -868,6 +870,7 @@
 								if(this.customer_id == item.id) {
 									item.checked = true
 									this.customerName = item.name
+                  this.form.name = this.customerName
 								} else {
 									item.checked = false
 								}
@@ -898,6 +901,7 @@
 				})
 				this.form.customer_id = val.id
 				this.customerName = val.name
+        this.form.name = this.customerName
 				this.selectShow = false
 				// 选择客户清除已选的联系人信息
 				this.form.contacts_id =''
@@ -1209,7 +1213,9 @@
 
 			// 修确认提交
 			submit() {
-				console.log(this.form)
+        // 检查是否正在提交中，如果是则直接返回
+        if (this.isSubmitting) return;
+
         this.form.money = this.form.total_price
 
 				if(this.$u.test.isEmpty(this.form.customer_id)) {
@@ -1252,11 +1258,11 @@
 										icon: 'success',
 										duration: 2000
 									})
-									// setTimeout(() => {
-									// 	uni.navigateBack();
-									// }, 1000);
+									setTimeout(() => {
+										uni.navigateBack();
+									}, 1000);
 								}
-							})
+              })
 						} else {
 							param.id = this.contractData.id
 							this.$u.api.onContractEdit(param).then((res) => {
@@ -1267,11 +1273,11 @@
 										icon: 'success',
 										duration: 2000
 									})
-									// setTimeout(() => {
-									// 	uni.navigateBack();
-									// }, 1000);
+									setTimeout(() => {
+										uni.navigateBack();
+									}, 1000);
 								}
-							})
+              })
 						}
 					} else {
 						console.log('验证失败');

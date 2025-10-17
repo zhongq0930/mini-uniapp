@@ -9,7 +9,7 @@
 						<view class="client" v-for="(item, index) in dataList" :key="index" @click="onItem(item)">
 							<view class="top">
 								<view class="left">
-									<view class="store">{{current == 2 ? item.invoice_name : item.number}}</view>
+									<view class="store">{{current == 2 ? item.invoice_name : item.name}}</view>
 									<!-- <u-icon name="arrow-right" color="rgb(203,203,203)" :size="26"></u-icon> -->
 								</view>
 								<view class="right" :style="{color: item.check_status == 2 ? '#19be6b' : vuex_theme.color}">{{item.check_status | changeStatus}}<u-icon name="arrow-right" :color="vuex_theme.color" :size="26"></u-icon>
@@ -17,13 +17,13 @@
 							</view>
 							<view class="item">
 								<view class="content u-flex-1">
-									<view class="title u-line-2">{{typeText}}：￥{{item.money}}</view>
+									<view class="title u-line-2">{{typeText}}：{{moneyFormats(item.money)}}</view>
 									<!-- <view class="type">{{ item.goods_attr }}4654987</view> -->
 								</view>
 								<view class="right u-flex-1  u-line-1">{{item.order_admin.nickname}}</view>
 							</view>
 							<view class="bottom">
-								<view class="client_time">日期：{{timeFormats(item.create_time)}}</view>
+								<view class="client_time">提交日期：{{timeFormats(item.create_time)}}</view>
 								<view class="u-flex">
 									<block v-if="item.check_status == 0 ||item.check_status == 1">
 										<view class="btn u-m-l-15 entity" :style="{backgroundColor: vuex_theme.color}" @click.stop="onCheck(item.id)">审核</view>
@@ -146,7 +146,7 @@
 		computed: {
 			typeText(){
 				if(this.current == 0) {
-					return '合同金额'
+					return '设备数量'
 				}
 				if(this.current == 1) {
 					return '回款金额'
@@ -157,6 +157,10 @@
 			}
 		},
 		methods: {
+      // 格式化金额
+      moneyFormats(val) {
+        return Math.round(val)
+      },
 			// 格式化时间
 			timeFormats(val) {
 				if(val) {
