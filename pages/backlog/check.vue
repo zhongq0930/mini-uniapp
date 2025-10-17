@@ -269,7 +269,7 @@
 							}
 							// 数据赋值
 							if(this.form[item.name]) {
-							 if ((item.type == 'image' || item.type == 'files') || (item.type == 'images' || item.type == 'files')) {
+                if ((item.type == 'image' || item.type == 'files' || item.type == 'video') || (item.type == 'images' || item.type == 'files' || item.type == 'videos')) {
 									let arr = []
 									 this.form[item.name].split(',').forEach((u,index) =>{
 										arr.push(getImgUrl(u))

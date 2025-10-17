@@ -141,19 +141,33 @@
 				<u-input type="text" disabled :border="border" placeholder="暂无" v-model="item.values"></u-input>
 			</u-form-item>
 			<!-- 图片-->
-			<u-form-item
-				:label-position="labelPosition"
-				label-width="160"
-				:label="item.title + ':'"
-				v-if="item.type == 'image' || item.type == 'images'"
-			>
-				<view class="u-flex u-flex-wrap" >
-					<view  class="slot-btn" v-for="(m,s) in item.fileArr" :key="s" >
-						<u-image width="200" height="200" :src="m" @click="previewImage(m)"></u-image>
-					</view>
-					<view v-if="form[item.name] == '' " style="color:#c0c4cc">暂无</view>
-				</view>
-			</u-form-item>
+      <u-form-item
+          :label-position="labelPosition"
+          label-width="160"
+          :label="item.title + ':'"
+          v-if="item.type == 'image' || item.type == 'images'"
+      >
+        <view class="u-flex u-flex-wrap" >
+          <view  class="slot-btn" v-for="(m,s) in item.fileArr" :key="s" >
+            <u-image width="200" height="200" :src="m" @click="previewImage(m)"></u-image>
+          </view>
+          <view v-if="form[item.name] == '' " style="color:#c0c4cc">暂无</view>
+        </view>
+      </u-form-item>
+      <!-- 视频 -->
+      <u-form-item
+          :label-position="labelPosition"
+          label-width="160"
+          :label="item.title + ':'"
+          v-if="item.type == 'video' || item.type == 'videos'"
+      >
+        <view class="u-flex u-flex-wrap" >
+          <view  class="slot-btn" v-for="(m,s) in item.fileArr" :key="s" >
+            <video width="200" height="200" :src="m"></video>
+          </view>
+          <view v-if="form[item.name] == '' " style="color:#c0c4cc">暂无</view>
+        </view>
+      </u-form-item>
 			<!-- 文件 -->
 			<u-form-item
 				:label-position="labelPosition"
