@@ -775,7 +775,7 @@
 .set-box {
 	padding: 0 22rpx 250rpx;
 
-  .form-item-cell {
+  .address-cell {
     .u-form-item {
       .u-cell {
         padding: 0 !important;
