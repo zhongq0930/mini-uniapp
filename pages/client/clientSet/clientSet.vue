@@ -2,11 +2,17 @@
 	<view>
 		<view class="set-box" v-if="showForm">
 			<u-form :model="form" :rules="rules" ref="uForm" :error-type="errorType">
-        <u-form-item :label-position="labelPosition" label="客户名称:" required label-width="160" prop="name">
-          <u-input v-model="form.name" type="text" :border="true" placeholder="请选择客户名称" readonly clearable
-                   :custom-style="{paddingRight: '80rpx'}" suffix-icon="arrow-right" suffix-icon-color="#909399"
-                   @click="selectShow = true" />
-        </u-form-item>
+        <view class="form-cell">
+          <u-form-item :label-position="labelPosition" label="客户名称:" required label-width="160" >
+            <u-cell-item
+                :title="form.name || '请选择客户名称'"
+                is-link
+                @click="selectShow = true"
+                :border-bottom="false"
+                style="width: 550rpx;"
+            ></u-cell-item>
+          </u-form-item>
+        </view>
 				<u-form-item :label-position="labelPosition" label="联系人姓名:" label-width="160" v-if="customer_id<=0">
 					<u-input v-model="form.contact_name" :border="true"  placeholder="留空则默认客户名称" />
 				</u-form-item>
