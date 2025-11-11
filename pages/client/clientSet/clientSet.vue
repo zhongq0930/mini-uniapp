@@ -34,7 +34,7 @@
 <!--        <u-form-item :label-position="labelPosition" label="省市区:" required label-width="160" >-->
 <!--          <u-input type="select" :border="true" :select-open="addressShow" v-model="addressName" placeholder="请选择地址" @click="addressShow = true" />-->
 <!--        </u-form-item>-->
-        <view class="address-cell">
+        <view class="form-cell">
           <u-form-item :label-position="labelPosition" label="客户地址:" required label-width="160" >
             <u-cell-item
                 :title="location.name || '点击选择地址'"
@@ -916,7 +916,7 @@
 .set-box {
 	padding: 0 22rpx 250rpx;
 
-  .address-cell {
+  .form-cell {
     .u-form-item {
       .u-cell {
         padding: 0 !important;
