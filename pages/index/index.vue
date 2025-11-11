@@ -64,27 +64,27 @@
 			</u-grid>
 		</view>
 		<!-- 图表 -->
-		<view class="charts-box" v-if="!privacyShow">
-			<view class="u-flex introduce">
-				<view class="text">$业绩目标（{{homeData.achievement.name}}）</view>
-				<view class="screen u-flex" @click="onFilter">筛选/{{homeData.achievement.year}}{{homeData.achievement.month!=0?"-"+homeData.achievement.month:''}}<u-icon class="u-p-l-10" name="shaixuan" custom-prefix="custom-icon" size="40" color="#24D396"></u-icon> </view>
-			</view>
-			<view class="charts">
-				<qiun-data-charts
-					type="gauge"
-					:chartData="chartData"
-					:canvas2d="true"
-					canvasId="finishing"
-					background="none"
-					:opts="{title:{name: '完成率',color: colorText,fontSize: 15,offsetY:50},subtitle: {name: homeData.achievement.complete_percent + '%',fontSize: 25,}}"
-				/>
-			</view>
-			<view class="u-flex target">
-				<view class="text">目标：{{homeData.achievement.yeartarget | moneyFormat}}</view>
-				<view class="text">回款：{{homeData.achievement.complete_money | moneyFormat}}</view>
-				<view class="text">合同：{{homeData.achievement.contract_money | moneyFormat}}</view>
-			</view>
-		</view>
+<!--		<view class="charts-box" v-if="!privacyShow">-->
+<!--			<view class="u-flex introduce">-->
+<!--				<view class="text">$业绩目标（{{homeData.achievement.name}}）</view>-->
+<!--				<view class="screen u-flex" @click="onFilter">筛选/{{homeData.achievement.year}}{{homeData.achievement.month!=0?"-"+homeData.achievement.month:''}}<u-icon class="u-p-l-10" name="shaixuan" custom-prefix="custom-icon" size="40" color="#24D396"></u-icon> </view>-->
+<!--			</view>-->
+<!--			<view class="charts">-->
+<!--				<qiun-data-charts-->
+<!--					type="gauge"-->
+<!--					:chartData="chartData"-->
+<!--					:canvas2d="true"-->
+<!--					canvasId="finishing"-->
+<!--					background="none"-->
+<!--					:opts="{title:{name: '完成率',color: colorText,fontSize: 15,offsetY:50},subtitle: {name: homeData.achievement.complete_percent + '%',fontSize: 25,}}"-->
+<!--				/>-->
+<!--			</view>-->
+<!--			<view class="u-flex target">-->
+<!--				<view class="text">目标：{{homeData.achievement.yeartarget | moneyFormat}}</view>-->
+<!--				<view class="text">回款：{{homeData.achievement.complete_money | moneyFormat}}</view>-->
+<!--				<view class="text">合同：{{homeData.achievement.contract_money | moneyFormat}}</view>-->
+<!--			</view>-->
+<!--		</view>-->
 		<!-- 底部导航 -->
 		<fa-tabbar></fa-tabbar>
 		<!-- 隐私政策弹窗 -->
@@ -207,24 +207,24 @@
 						icon: 'huiyuanchaxun',
 						color: '#1D6FFF',
 					},
-					// {
-					// 	name: '公海',
-					// 	url: 'pages/highSeas/index?type=client',
-					// 	icon: 'gonghai',
-					// 	color: '#1B8CFE',
-					// },
+					{
+						name: '公海',
+						url: 'pages/highSeas/index?type=client',
+						icon: 'gonghai',
+						color: '#1B8CFE',
+					},
 					// {
 					// 	name: '联系人',
 					// 	url: 'pages/contacts/list',
 					// 	icon: 'lianxiren',
 					// 	color: '#01AB3E',
 					// },
-					{
-						name: '外访签到',
-						url: 'pages/more/sign',
-						icon: 'kaoqinqiandao',
-						color: '#F5A625',
-					},
+					// {
+					// 	name: '外访签到',
+					// 	url: 'pages/more/sign',
+					// 	icon: 'kaoqinqiandao',
+					// 	color: '#F5A625',
+					// },
 				],
 				chartData:{
 					categories:[

@@ -1249,6 +1249,9 @@
 				console.log(param)
 				this.$refs.uForm.validate(valid => {
 					if (valid) {
+            // 设置提交状态为true，禁用按钮
+            this.isSubmitting = true;
+
 						if(this.type == 'add') {
 							this.$u.api.onContractAdd(param).then((res) => {
 								if(res.code == 1) {
@@ -1262,6 +1265,9 @@
 										uni.navigateBack();
 									}, 1000);
 								}
+              }).catch(e => {
+                // 提交失败，将提交状态设置为false，启用按钮
+                this.isSubmitting = false;
               })
 						} else {
 							param.id = this.contractData.id
@@ -1277,6 +1283,8 @@
 										uni.navigateBack();
 									}, 1000);
 								}
+              }).catch(e => {
+                this.isSubmitting = false;
               })
 						}
 					} else {

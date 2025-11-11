@@ -69,6 +69,7 @@ businessContacts = 'facrm.business.contacts/index',//联系人列表[商机]
 contactsCorrelation = 'facrm.business.contacts/correlation',// 关联联系人
 businessContactsDel = 'facrm.business.contacts/del',// 删除关联联系人
     businessAudit = 'facrm.business.index/audit',// 商机审核接口
+    businessInstall = 'facrm.business.index/install',// 商机安装接口
 contactsList = 'facrm.customer.contacts/index',// 联系人列表
 contactsAdd = 'facrm.customer.contacts/add',// 添加联系人
 contactsEdit = 'facrm.customer.contacts/edit',// 修改联系人.get获取 post修改
@@ -146,8 +147,8 @@ planList = 'facrm.contract.plan/index', // 计划回款列表
 planAdd = 'facrm.contract.plan/add', // 添加计划回款
 planEdit = 'facrm.contract.plan/edit', // 修改计划回款
 planSelect = 'facrm.contract.plan/select', // 修改计划回款
-qyCustomerId = 'qywx/getCustomerId' // 企业微信获取客户ID
- 
+qyCustomerId = 'qywx/getCustomerId', // 企业微信获取客户ID
+qccSearch = 'facrm.common/qccSearch'
 
 
 
@@ -248,6 +249,7 @@ const install = (Vue, vm) => {
 	onContactsCorrelation = (params = {}) => vm.$u.post(contactsCorrelation, params),
 	onBusinessContactsDel = (params = {}) => vm.$u.post(businessContactsDel, params),
         onBusinessAudit = (params = {}) => vm.$u.post(businessAudit, params),
+        onBusinessInstall = (params = {}) => vm.$u.post(businessInstall, params),
 	getContactsList = (params = {}) => vm.$u.get(contactsList, params),
 	onContactsAdd = (params = {}) => vm.$u.post(contactsAdd, params),
 	getContactsEdit = (params = {}) => vm.$u.get(contactsEdit, params),
@@ -337,7 +339,8 @@ const install = (Vue, vm) => {
 	getQyH5 = (params = {}) => vm.$u.get(qywxH5, params),
 	onQywxH5 = (params = {}) => vm.$u.post(qywxH5, params),
 	onQywxMp = (params = {}) => vm.$u.post(qywxMp, params),
-	getQyCustomerId = (params = {}) => vm.$u.get(qyCustomerId, params)
+	getQyCustomerId = (params = {}) => vm.$u.get(qyCustomerId, params),
+	onQccSearch = (params = {}) => vm.$u.get(qccSearch, params)
 
 
 
@@ -426,6 +429,7 @@ const install = (Vue, vm) => {
 		onContactsCorrelation,
 		onBusinessContactsDel,
         onBusinessAudit,
+        onBusinessInstall,
         getContactsList,
 		onContactsAdd,
 		getContactsEdit,
@@ -515,7 +519,8 @@ const install = (Vue, vm) => {
 		getQyH5,
 		onQywxH5,
 		onQywxMp,
-		getQyCustomerId
+		getQyCustomerId,
+        onQccSearch
 	};
 }
 

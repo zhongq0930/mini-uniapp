@@ -16,7 +16,7 @@
 				<view class="left">{{businessData.remark}}</view>
 			</view>
 			<view class="bottom u-flex">
-				<view class="client_time">预计成交：{{timeFormats(businessData.deal_time)}}</view>
+				<view class="client_time">提交时间：{{timeFormats(businessData.create_time)}}</view>
 				<view class="right">{{businessData.owner_user ? businessData.owner_user.nickname : ''}}</view>
 			</view>
 			<view class="more u-flex" @click="moreClick(0)">查看更多<u-icon name="arrow-down" size="35" ></u-icon></view>
@@ -120,12 +120,12 @@
 					{
 						text: '关联联系人',
 					},
-					{
-						text: '发起审核',
-					},
-					{
-						text: '发信息',
-					},
+					// {
+					// 	text: '发起审核',
+					// },
+					// {
+					// 	text: '发信息',
+					// },
 				],
 				tapList: [
 					{
@@ -369,11 +369,6 @@
               });
               return;
             }
-
-            this.$u.route('pages/contract/index',{
-              type:'add',
-              customer_id:this.customer_id
-            });
 
             // 如果可以发起审核，则请求接口
             // that.$u.api.onBusinessAudit({

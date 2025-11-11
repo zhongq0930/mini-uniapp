@@ -254,21 +254,21 @@
 						icon: 'edit-pen',
 						show: true,
 					},
-					// {
-					// 	text: '放入公海',
-					// 	icon: 'trash',
-					// 	show: true,
-					// },
-					// {
-					// 	text: '转移客户',
-					// 	icon: 'share',
-					// 	show: true,
-					// },
-					// {
-					// 	text: '删除客户',
-					// 	icon: 'trash',
-					// 	show: true,
-					// },
+					{
+						text: '放入公海',
+						icon: 'trash',
+						show: true,
+					},
+					{
+						text: '转移客户',
+						icon: 'share',
+						show: true,
+					},
+					{
+						text: '删除客户',
+						icon: 'trash',
+						show: true,
+					},
 					{
 						text: '添加商机',
 						icon: 'plus',

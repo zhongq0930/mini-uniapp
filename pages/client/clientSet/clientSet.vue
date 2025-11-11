@@ -2,9 +2,11 @@
 	<view>
 		<view class="set-box" v-if="showForm">
 			<u-form :model="form" :rules="rules" ref="uForm" :error-type="errorType">
-				<u-form-item :label-position="labelPosition" label="客户名称:" required label-width="160"  prop="name">
-					<u-input v-model="form.name" :border="true" placeholder="请输入客户名称" />
-				</u-form-item>
+        <u-form-item :label-position="labelPosition" label="客户名称:" required label-width="160" prop="name">
+          <u-input v-model="form.name" type="text" :border="true" placeholder="请选择客户名称" readonly clearable
+                   :custom-style="{paddingRight: '80rpx'}" suffix-icon="arrow-right" suffix-icon-color="#909399"
+                   @click="selectShow = true" />
+        </u-form-item>
 				<u-form-item :label-position="labelPosition" label="联系人姓名:" label-width="160" v-if="customer_id<=0">
 					<u-input v-model="form.contact_name" :border="true"  placeholder="留空则默认客户名称" />
 				</u-form-item>
@@ -60,6 +62,46 @@
 				<u-button type="success"  @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true" >提交</u-button>
 			</view>
 		</view>
+
+    <!-- 客户选择弹窗 -->
+    <u-popup class="popup-content" mode="bottom" border-radius="38" v-model="selectShow" :mask-close-able="true">
+      <view class="popup-title u-border-bottom">
+        <view class="" style="width: 45px;"></view>
+        <text class="">选择客户</text>
+        <view class="" @click="selectShow = false" style="width: 45px;">
+          <u-icon name="close" color="#909399" size="30"></u-icon>
+        </view>
+      </view>
+
+      <!-- 使用u-field组件作为搜索框，尾部添加绿色搜索按钮 -->
+      <view class="search-field-wrapper">
+        <u-field v-model="keyword" placeholder="输入客户名称搜索" shape="square" :border="true"
+                 :custom-style="{paddingRight: '100rpx', marginLeft: '0'}" label-width="0" :clearable="true">
+          <u-button type="primary" size="mini" @click="onSearch" slot="right"
+                    :custom-style="{backgroundColor: '#4cd964', color: '#fff', marginRight: '20rpx'}">
+            搜索
+          </u-button>
+        </u-field>
+      </view>
+
+      <scroll-view scroll-y style="height: 760rpx;width: 100%;" @scrolltolower="reachBottom">
+        <view class="list">
+          <block v-if="customerList.length > 0">
+            <view class="u-m-b-45">
+              <view class="item u-flex u-border-bottom" v-for="(item,index) in customerList" :key="index" @click="onItem(item)">
+                <view class="title">{{item.Name || item.Name}}</view>
+                <view class="check-icon">
+                  <u-icon v-if="item.checked" name="checkmark" color="#2979ff" size="38"></u-icon>
+                </view>
+              </view>
+            </view>
+            <u-loadmore :status="listStatus"></u-loadmore>
+          </block>
+          <u-empty text="暂无数据" v-else margin-top="100" mode="list"></u-empty>
+        </view>
+      </scroll-view>
+    </u-popup>
+
 		<!-- 添加标签弹窗 -->
 		<u-popup class="popup-content" mode="bottom" border-radius="38"  v-model="tagsShow" >
 			<view class="popup-title u-border-bottom">
@@ -163,7 +205,15 @@
           detail:'',
           latitude: '',
           longitude: '',
-        }
+        },
+        // 添加客户选择相关的状态变量
+        selectShow: false,
+        keyword: '',
+        page: 1,
+        pageSize: 5, // 固定每页5条数据
+        lastPage: false,
+        listStatus: 'loadmore',
+        customerList: [],
 			};
 		},
     onShow(){
@@ -445,14 +495,14 @@
 
 						};
 						let rules = {
-							name: [
-								{
-									required: true,
-									message: '请输入客户名称',
-									// 可以单个或者同时写两个触发验证方式
-									trigger: ['change', 'blur']
-								}
-							],
+							// name: [
+							// 	{
+							// 		required: true,
+							// 		message: '请输入客户名称',
+							// 		// 可以单个或者同时写两个触发验证方式
+							// 		trigger: ['change', 'blur']
+							// 	}
+							// ],
 							mobile: [
 								{
 									// 自定义验证函数，见上说明
@@ -764,6 +814,91 @@
 					})
 				}
 			},
+      // 获取客户列表数据
+      getData(isNextPage) {
+        if(isNextPage && this.lastPage) return;
+
+        this.listStatus = 'loading';
+
+        let params = {
+          searchKey: this.keyword,
+          page: isNextPage ? ++this.page : 1,
+          pageSize: this.pageSize
+        };
+
+        this.$u.api.onQccSearch(params).then(res => {
+          if(res.code == 1) {
+            // 处理数据
+            if(res.data.list && res.data.list.length > 0) {
+              // 标记已选中的客户
+              // res.data.list.forEach(item => {
+              //   item.checked = item.id === this.form.customer_id;
+              // });
+
+              if(isNextPage) {
+                this.customerList = this.customerList.concat(res.data.list);
+              } else {
+                this.customerList = res.data.list;
+              }
+
+              // 判断是否为最后一页
+              if(res.data.list.length < this.pageSize) {
+                this.lastPage = true;
+                this.listStatus = 'nomore';
+              } else {
+                this.listStatus = 'loadmore';
+              }
+            } else {
+              if(!isNextPage) {
+                this.customerList = [];
+              }
+              this.lastPage = true;
+              this.listStatus = 'nomore';
+            }
+          } else {
+            uni.showToast({
+              title: res.msg || '获取客户列表失败',
+              icon: 'none'
+            });
+            this.listStatus = 'loadmore';
+          }
+        }).catch(() => {
+          this.listStatus = 'loadmore';
+          uni.showToast({
+            title: '网络异常，请重试',
+            icon: 'none'
+          });
+        });
+      },
+
+      // 点击搜索按钮触发搜索
+      onSearch() {
+        // 重置页码和状态
+        this.page = 1;
+        this.lastPage = false;
+        this.getData();
+      },
+
+      // 滚动到底部加载更多
+      reachBottom() {
+        if(this.lastPage || this.listStatus === 'loading') return;
+        this.getData(true);
+      },
+
+      // 选择客户
+      onItem(item) {
+        // 设置选中状态
+        this.customerList.forEach(customer => {
+          customer.checked = customer.id === item.id;
+        });
+
+        // 更新表单数据
+        this.form.name = item.Name;
+        this.form.customer_id = item.id;
+
+        // 关闭弹窗
+        this.selectShow = false;
+      },
 		},
 	}
 </script>
@@ -817,27 +952,48 @@
     }
   }
  }
- .popup-content {
-	.popup-title {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		position: relative;
-		font-size: 35rpx;
-		font-weight: 600;
-		text-align: center;
-		height: 50px;
-		padding-right: 25rpx;
-	}
-	.list {
-		padding: 30rpx 26rpx;
-		margin-bottom: 45rpx;
-		
-	}
-	.bottom_btn {
-		text-align: right;
-		padding: 28rpx 10rpx 45rpx;
-	}
+.popup-content {
+  .popup-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    font-size: 35rpx;
+    font-weight: 600;
+    text-align: center;
+    height: 50px;
+    padding-right: 25rpx;
+  }
+
+  /* 搜索框容器样式调整 */
+  .search-field-wrapper {
+    padding: 30rpx 20rpx;
+    background-color: #fff;
+  }
+
+  /* 列表样式调整为参考contract/index的样式 */
+  .list {
+    padding-bottom: 45rpx;
+    .item {
+      padding: 0 25rpx;
+      justify-content: space-between;
+      height: 55px;
+      .title {
+        flex: 1;
+        font-size: 28rpx;
+        font-weight: 600;
+      }
+      .check-icon {
+        text-align: center;
+        width: 100rpx;
+      }
+    }
+  }
+
+  .bottom_btn {
+    text-align: right;
+    padding: 28rpx 10rpx 45rpx;
+  }
 }
 .slot-btn {
 	position: relative;

@@ -88,6 +88,9 @@ export default {
         // this.$u.route('pages/business/detail', {
         //   id: this.item.id
         // });
+        this.$u.route('pages/business/detail', {
+          id: this.item.id
+        });
       }
     },
 

@@ -588,9 +588,11 @@
 										icon: 'success',
 										duration: 2000
 									})
-									setTimeout(() => {
-										uni.navigateBack();
-									}, 1000);
+
+                  uni.navigateBack();
+									// setTimeout(() => {
+									// 	uni.navigateBack();
+									// }, 1000);
 								}
 							})
 						}

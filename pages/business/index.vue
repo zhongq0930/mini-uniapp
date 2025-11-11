@@ -176,8 +176,9 @@
 			if(!this.$u.test.isEmpty(this.vuex_bfilter.filter)) {
 				this.page = 0
 				this.lastPage = false
-				this.getList();
+				// this.getList();
 			}
+      this.getList(); //#todo 强制刷新，有问题，需要调整
 		},
 		computed: {
 
