@@ -15,13 +15,13 @@ let store_v1 = '' // 备用接口地址
 let token_key = '' // 登录凭证
 
 if (process.env.NODE_ENV == 'development') {//测试环境
-	baseUrl = 'http://fastadmin.test/'
-	imgBaseUrl = 'http://fastadmin.test/'
+    baseUrl = 'https://mini.myzhichao.com'
+    imgBaseUrl = 'https://mini.myzhichao.com'
 	api_v1 = "/addons/facrm" 
 	token_key = ''
 } else if (process.env.NODE_ENV == 'production'){//线上环境
-	imgBaseUrl = 'https://mini.myzhichao.com'
 	baseUrl = 'https://mini.myzhichao.com'
+	imgBaseUrl = 'https://mini.myzhichao.com'
 	// #ifdef H5
 	imgBaseUrl = baseUrl = window.location.protocol + "//" + window.location.host;
 	// #endif

@@ -89,7 +89,7 @@
 <!--			</view>-->
 			<view class="u-m-t-40" style="text-align: center;">
 <!--				<u-button class="u-m-l-15" type="success"  @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true">确定提交</u-button>-->
-        <u-button class="u-m-l-15" type="success" @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true" :disabled="isSubmitting">{{ isSubmitting ? '提交中...' : '确定提交' }}</u-button>
+        <u-button class="u-m-l-15" type="success" @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true" :disabled="isSubmitting || !canSubmit">{{ isSubmitting ? '提交中...' : '确定提交' }}</u-button>
 			</view>
 		</view>
 		<!-- 跟进时间选择 -->
@@ -358,6 +358,7 @@
 					config: 0
 				},
         isSubmitting: false,
+        canSubmit : true
 			};
 		},
 		onLoad(e) {
@@ -949,13 +950,38 @@
 			},
 			// 选择联系人
 			onContactsItem(val,i) {
+        let contact = {}
+
 				this.contactsList.forEach((item,index) => {
 					if(val.id == item.id) {
 						item.checked = true
+
+            contact = item
 					} else {
 						item.checked = false
 					}
 				})
+
+        if (contact.mobile === '') {
+          this.canSubmit = false
+
+          uni.showToast({
+            title: '未填写客户电话，无法提交商机',
+            icon: 'none',
+            duration: 2000
+          })
+        }
+
+        if (contact.alipay_account === '' && contact.bank_card_number === '') {
+          this.canSubmit = false
+
+          uni.showToast({
+            title: '未填写客户收款信息，无法提交商机',
+            icon: 'none',
+            duration: 2000
+          })
+        }
+
 				this.form.contacts_id = val.id
 				this.contactsName = val.name
 				this.contactsShow = false
@@ -1215,6 +1241,8 @@
 			submit() {
         // 检查是否正在提交中，如果是则直接返回
         if (this.isSubmitting) return;
+
+        if (!this.canSubmit) return;
 
         this.form.money = this.form.total_price
 
