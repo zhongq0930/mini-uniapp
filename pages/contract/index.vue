@@ -87,10 +87,18 @@
 <!--				<view class="u-m-r-15" style="width: 150rpx">产品总额：</view>-->
 <!--				<u-input class="u-flex-1" type="digit" v-model="form.total_price" :border="border" />-->
 <!--			</view>-->
-			<view class="u-m-t-40" style="text-align: center;">
-<!--				<u-button class="u-m-l-15" type="success"  @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true">确定提交</u-button>-->
+      <view class="u-m-t-40" style="text-align: center;">
+        <!-- <u-button class="u-m-l-15" type="success"  @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true">确定提交</u-button> -->
+        <u-button
+          v-if="businessData.status != 0"
+          class="u-m-l-15"
+          type="success"
+          @click="goCheckLog"
+          :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}"
+          :ripple="true"
+        >审核日志</u-button>
         <u-button class="u-m-l-15" type="success" @click="submit" :custom-style="{backgroundColor: vuex_theme.color, color: vuex_theme.bgColor}" :ripple="true" :disabled="isSubmitting || !canSubmit">{{ isSubmitting ? '提交中...' : '确定提交' }}</u-button>
-			</view>
+      </view>
 		</view>
 		<!-- 跟进时间选择 -->
 		<u-picker v-model="timeShow" :hour="true" mode="time" :params="params" @confirm="timeChange"></u-picker>
@@ -358,7 +366,13 @@
 					config: 0
 				},
         isSubmitting: false,
-        canSubmit : true
+        canSubmit : true,
+        businessData: {
+          status: 0,
+          flow_id: '',
+          type_id: '',
+          id: ''
+        }
 			};
 		},
 		onLoad(e) {
@@ -468,6 +482,10 @@
 						this.check_status=data.check_status;
 						// 获取自定义字段
 						this.getFields()
+            if (this.contractData.business_id) {
+              // 获取状态/流程信息但不覆盖合同已保存的产品
+              this.getBusinessEdit(this.contractData.id, { updateProduct: false })
+            }
 						// 获取商机
 						this.$u.api.onBusinessList({
 							sort: 'id',
@@ -1198,15 +1216,37 @@
 				this.adminShow = false
 			},
 			// 获取商机数据详情
-			getBusinessEdit(id) {
+      getBusinessEdit(id, { updateProduct = true } = {}) {
 				this.$u.api.getBusinessEdit({id: id}).then(res => {
 					if(res.code == 1 ) {
-						this.selectProduct = res.data.product
-						// 计算价格
-						this.count_price()
+            const status = Number(res.data.status)
+            this.businessData.status = isNaN(status) ? 0 : status
+            this.businessData.type_id = res.data.type_id
+            if(updateProduct) {
+              this.selectProduct = res.data.product
+              // 计算价格
+              this.count_price()
+            }
 					}
 				})
 			},
+      // 查看审核日志
+      goCheckLog() {
+        const id = this.contractData.id
+        const flowId = this.contractData.flow_id
+        if(!id || !flowId) {
+          uni.showToast({
+            title: '暂无审核日志',
+            icon: 'none',
+            duration: 2000
+          })
+          return
+        }
+        this.$u.route('pages/backlog/checkLog',{
+          id: id,
+          flow_id: flowId
+        });
+      },
 			// 产品数量增加
 			valChange() {
 				// 计算价格
