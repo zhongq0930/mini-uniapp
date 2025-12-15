@@ -484,7 +484,7 @@
 						this.getFields()
             if (this.contractData.business_id) {
               // 获取状态/流程信息但不覆盖合同已保存的产品
-              this.getBusinessEdit(this.contractData.id, { updateProduct: false })
+              this.getBusinessEdit(this.contractData.business_id, { updateProduct: false })
             }
 						// 获取商机
 						this.$u.api.onBusinessList({
@@ -980,25 +980,25 @@
 					}
 				})
 
-        if (contact.mobile === '') {
-          this.canSubmit = false
-
-          uni.showToast({
-            title: '未填写客户电话，无法提交商机',
-            icon: 'none',
-            duration: 2000
-          })
-        }
-
-        if (contact.alipay_account === '' && contact.bank_card_number === '') {
-          this.canSubmit = false
-
-          uni.showToast({
-            title: '未填写客户收款信息，无法提交商机',
-            icon: 'none',
-            duration: 2000
-          })
-        }
+        // if (contact.mobile === '') {
+        //   this.canSubmit = false
+        //
+        //   uni.showToast({
+        //     title: '未填写客户电话，无法提交商机',
+        //     icon: 'none',
+        //     duration: 2000
+        //   })
+        // }
+        //
+        // if (contact.alipay_account === '' && contact.bank_card_number === '') {
+        //   this.canSubmit = false
+        //
+        //   uni.showToast({
+        //     title: '未填写客户收款信息，无法提交商机',
+        //     icon: 'none',
+        //     duration: 2000
+        //   })
+        // }
 
 				this.form.contacts_id = val.id
 				this.contactsName = val.name
@@ -1222,6 +1222,7 @@
             const status = Number(res.data.status)
             this.businessData.status = isNaN(status) ? 0 : status
             this.businessData.type_id = res.data.type_id
+            this.businessData.id = res.data.id
             if(updateProduct) {
               this.selectProduct = res.data.product
               // 计算价格
