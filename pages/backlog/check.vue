@@ -11,6 +11,23 @@
         <u-form-item label="客户名称:" label-width="160">
           <u-input disabled  :border="true" placeholder="暂无" v-model="customerName"   />
         </u-form-item>
+        <u-form-item label="客户行业:" label-width="160">
+          <u-input disabled  :border="true" placeholder="暂无" v-model="customerIndustry"   />
+        </u-form-item>
+        <u-form-item label="门头照:" label-width="160">
+          <view class="u-flex u-flex-wrap">
+            <block v-if="customerLogoList.length">
+              <view
+                v-for="(url, index) in customerLogoList"
+                :key="index"
+                class="slot-btn"
+              >
+                <image :src="url" mode="aspectFill" style="width: 200rpx; height: 200rpx; border-radius: 10rpx;" />
+              </view>
+            </block>
+            <view v-else style="color:#c0c4cc">暂无</view>
+          </view>
+        </u-form-item>
 				<u-form-item label="商机名称:" label-width="160">
 					<u-input disabled  :border="true" placeholder="暂无" v-model="businessName"   />
 				</u-form-item>
@@ -31,6 +48,15 @@
 				</u-form-item>
         <u-form-item label="签约人电话:" label-width="160">
           <u-input disabled  :border="true" placeholder="暂无" v-model="mobile"   />
+        </u-form-item>
+        <u-form-item label="支付宝账号:" label-width="160">
+          <u-input disabled  :border="true" placeholder="暂无" v-model="alipay_account"   />
+        </u-form-item>
+        <u-form-item label="银行卡号:" label-width="160">
+          <u-input disabled  :border="true" placeholder="暂无" v-model="bank_card_number"   />
+        </u-form-item>
+        <u-form-item label="收款人银行:" label-width="160">
+          <u-input disabled  :border="true" placeholder="暂无" v-model="bank"   />
         </u-form-item>
 				<u-form-item label="业务员:" label-width="160">
 					<u-input disabled  :border="true" placeholder="暂无" v-model="companyName"  />
@@ -207,6 +233,11 @@
 				businessName: '',
 				contactsName: '',
         mobile: '',
+        alipay_account: '',
+        bank_card_number: '',
+        bank: '',
+        customerIndustry: '',
+        customerLogoList: [],
 				adminName: '',
 				nextAdminName: '',
 				companyName: '',
@@ -443,6 +474,37 @@
 							}
 						}
 					})
+
+          // 获取客户详情信息（行业、门头照）
+          this.$u.api.getCustomer({id: this.contractData.row.customer_id}).then(res => {
+            if(res.code == 1 ) {
+              const customer = res.data
+              // 行业名称映射
+              this.$u.api.getBaseConfig().then(configRes => {
+                if (configRes.code == 1) {
+                  this.customerIndustry = configRes.data.industryList[customer.industry] || customer.industry || ''
+                } else {
+                  this.customerIndustry = customer.industry || ''
+                }
+              }).catch(() => {
+                this.customerIndustry = customer.industry || ''
+              })
+
+              // 处理门头照 logo（type = images）
+              if (customer.logo) {
+                let arr = []
+                const logos = typeof customer.logo === 'string' ? customer.logo.split(',') : customer.logo
+                logos.forEach(u => {
+                  if (u && u.trim()) {
+                    arr.push(getImgUrl(u.trim()))
+                  }
+                })
+                this.customerLogoList = arr
+              } else {
+                this.customerLogoList = []
+              }
+            }
+          })
 				}
 				// 获取客户签约人
 				if(this.contractData.row.contacts_id) {
@@ -452,9 +514,13 @@
 						filter: JSON.stringify({id: this.contractData.row.contacts_id }),
 						op: JSON.stringify({id: '='})
 					}).then(res => {
-						if(res.code == 1 ) {
-							this.contactsName = res.data.rows[0].name
-							this.mobile = res.data.rows[0].mobile
+						if(res.code == 1 && res.data.rows.length > 0 ) {
+              const contact = res.data.rows[0]
+							this.contactsName = contact.name
+							this.mobile = contact.mobile || ''
+              this.alipay_account = contact.alipay_account || ''
+              this.bank_card_number = contact.bank_card_number || ''
+              this.bank = contact.bank || ''
 						}
 					})
 				}
