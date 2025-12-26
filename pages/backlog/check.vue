@@ -28,6 +28,9 @@
             <view v-else style="color:#c0c4cc">暂无</view>
           </view>
         </u-form-item>
+		<u-form-item label="地址:" label-width="160" >
+			<u-input disabled :border="true" v-model="customerData.detail_address" placeholder="暂无"  />
+		</u-form-item>
 				<u-form-item label="商机名称:" label-width="160">
 					<u-input disabled  :border="true" placeholder="暂无" v-model="businessName"   />
 				</u-form-item>
@@ -238,6 +241,7 @@
         bank: '',
         customerIndustry: '',
         customerLogoList: [],
+		customerData:[],
 				adminName: '',
 				nextAdminName: '',
 				companyName: '',
@@ -478,6 +482,7 @@
           // 获取客户详情信息（行业、门头照）
           this.$u.api.getCustomer({id: this.contractData.row.customer_id}).then(res => {
             if(res.code == 1 ) {
+				this.customerData = res.data;
               const customer = res.data
               // 行业名称映射
               this.$u.api.getBaseConfig().then(configRes => {
